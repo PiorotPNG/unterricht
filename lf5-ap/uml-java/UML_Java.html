@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UML in Java</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#f3f4f6}
+iframe{display:block;border:0;width:100%;height:100%}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<iframe id="t1" title="Teil 1: Von der Klassenkarte zur Java-Klasse" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;de&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Von der Klassenkarte zur Java-Klasse&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,&quot;Segoe UI&quot;,Arial,sans-serif;font-size:15px;background:#f3f4f6;color:#1f2937;line-height:1.45}
+.mono,code,input.in{font-family:ui-monospace,Menlo,Consolas,&quot;Courier New&quot;,monospace}
+.wrap{max-width:1500px;margin:0 auto;padding-left:18px;padding-right:18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:10px;padding-bottom:8px}
+header h1{margin:0;font-size:1.3rem;color:#1f3a93;font-weight:650}
+header img{height:32px}
+.teil{font:inherit;font-size:.95rem;font-weight:600;border:1px solid #1f3a93;background:#fff;color:#1f3a93;border-radius:6px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.teil:hover{background:#eef2fb}
+
+main{padding-bottom:16px}
+.box{background:#fff;border:1px solid #dde1e7;border-radius:8px;padding:12px 16px}
+#top{margin-bottom:12px}
+.lbl{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:#5b6475;margin-bottom:4px}
+#top p{margin:0 0 8px}
+#top code{background:#f1f3f6;padding:0 4px;border-radius:3px;font-size:.92em}
+.task{font-weight:600;margin-top:8px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+@media(max-width:980px){.work{grid-template-columns:minmax(0,1fr)}}
+h3{font-size:.98rem;margin:0 0 8px;color:#1f3a93}
+.hint{color:#5b6475;font-size:.88rem;margin:6px 0}
+
+/* Karte */
+.uml{border:1.5px solid #1f2937;background:#fff;max-width:400px;margin:6px 0 10px}
+.uml .cmp{border-bottom:1.5px solid #1f2937;padding:6px 10px;min-height:34px}
+.uml .cmp:last-child{border-bottom:0}
+.uml .cmp.name{text-align:center;font-weight:600}
+.row{display:flex;align-items:center;gap:4px;margin:3px 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;border-radius:3px;padding:1px 2px}
+.row .in{flex:1}
+.row.fixed{cursor:pointer;padding:2px 4px}
+.row.fixed .x{visibility:hidden}
+.row.fixed:hover .x{visibility:visible}
+.row.fixed:hover{background:#f5f7fa}
+.clsfix{cursor:pointer;padding:2px 6px;border-radius:3px}
+.clsfix:hover{background:#f5f7fa}
+.p-error .rt,.p-error.clsfix{text-decoration:underline wavy #dc2626;text-underline-offset:3px}
+.p-review .rt,.p-review .clsfix{text-decoration:underline dotted #2563eb;text-underline-offset:3px}
+.uml.clean .cmp{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem}
+.uml.clean .cmp.name{font-family:inherit;font-size:1rem}
+.x{border:0;background:none;color:#9aa1ad;cursor:pointer;font-size:1rem;padding:0 4px}
+.x:hover{color:#b91c1c}
+.add{background:none;border:1px dashed #b9c2d0;color:#1f3a93;border-radius:4px;padding:3px 10px;cursor:pointer;font:inherit;font-size:.88rem;margin-top:4px}
+.linkbtn{background:none;border:0;color:#5b6475;text-decoration:underline;cursor:pointer;font:inherit;font-size:.88rem}
+.seg{display:inline-flex;border:1px solid #b9c2d0;border-radius:6px;overflow:hidden;margin-bottom:8px}
+.seg button{border:0;background:#fff;padding:4px 14px;font:inherit;font-size:.88rem;cursor:pointer;color:#374151}
+.seg button.on{background:#1f3a93;color:#fff}
+.pools{display:grid;gap:6px;margin:6px 0}
+.pool .pl{font-size:.8rem;color:#5b6475;margin-bottom:2px}
+.chip{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;background:#fff;border:1px solid #9aa5b8;border-radius:4px;padding:3px 9px;margin:0 5px 5px 0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;color:#1f2937}
+.chip:hover{border-color:#1f3a93}
+.chip.sel{outline:2px solid #1f3a93;background:#e8edfb}
+.ghost{position:fixed;z-index:100;pointer-events:none;opacity:.92;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.slot{display:inline-block;min-width:74px;min-height:26px;padding:2px 8px;border:1.5px dashed #9aa5b8;border-radius:4px;color:#9aa1ad;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;text-align:center;cursor:pointer;vertical-align:middle;background:#fafbfc}
+.slot.filled{border-style:solid;border-color:#6b7689;color:#1f2937;background:#fff}
+.dropzone{border:1.5px dashed #9aa5b8;border-radius:4px;padding:5px;color:#9aa1ad;font-size:.88rem;text-align:center;margin-top:4px;cursor:pointer}
+.armed [data-ok]{border-color:#1f3a93!important;background:#eef2fd!important}
+.hover-drop{outline:2px solid #1f3a93}
+input.in{width:100%;font-size:.92rem;padding:5px 8px;border:1px solid #b9c2d0;border-radius:4px;background:#fff;color:#1f2937}
+input.in:focus{outline:2px solid #1f3a93;border-color:#1f3a93}
+.p-error .in,.p-error .slot,.p-error.slot{border-color:#dc2626!important;background:#fef2f2!important}
+.p-warning .in,.p-warning .slot{border-color:#d97706!important;background:#fffbeb!important}
+.p-review .in,.p-review .slot{border-color:#2563eb!important;background:#eff6ff!important}
+.lk{background:#fff7d6!important}
+button.primary{background:#1f3a93;color:#fff;border:0;border-radius:6px;padding:7px 16px;font:inherit;font-weight:600;cursor:pointer}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.status{font-size:.92rem}.status.ok{color:#15803d;font-weight:600}.status.no{color:#b45309}
+.note{border-left:3px solid #1f3a93;background:#f5f7fc;padding:8px 12px;margin:10px 0 0;font-size:.93rem}
+
+/* Verwandlung */
+.morph{position:fixed;z-index:60;pointer-events:none;font-family:ui-monospace,Menlo,Consolas,monospace;background:#fff3c4;border-radius:3px;box-shadow:0 0 0 2px #fcd34d;white-space:pre}
+.morph span{position:absolute;top:0;white-space:pre}
+.kw{color:#7f0055;font-weight:700}.fd{color:#0000c0}
+
+/* IDE */
+.ide{border:1px solid #b9c2d0;border-radius:6px;overflow:hidden;background:#fff;display:flex;flex-direction:column;min-height:480px}
+.tabs{display:flex;background:#e9ecf1;border-bottom:1px solid #c5ccd6;flex:none}
+.tabs span{padding:6px 14px;font-size:.86rem;background:#fff;font-weight:600;box-shadow:inset 0 2px 0 #1f3a93;border-right:1px solid #c5ccd6}
+.tabs.bottom{border-top:1px solid #c5ccd6}
+.editor{flex:1 1 auto;overflow:auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;line-height:1.65;padding:6px 0;user-select:none;-webkit-user-select:none;min-height:240px}
+.ln{display:flex;white-space:pre}
+.ln .no{width:38px;flex:none;text-align:right;padding-right:6px;color:#9aa1ad}
+.ln .mk{width:16px;flex:none;text-align:center;font-size:.75rem;line-height:1.65rem}
+.mk.error::before{content:&quot;✖&quot;;color:#dc2626}.mk.warning::before{content:&quot;▲&quot;;color:#d97706}.mk.review::before{content:&quot;●&quot;;color:#2563eb}
+.ln .tx{padding-left:6px;padding-right:12px}
+.ln.lk{background:#fff7d6}
+.ln.hid .tx{visibility:hidden}
+.ln.ph .tx{color:#9aa1ad;font-style:italic}
+.ln.new{animation:flash 1.2s ease-out}
+@keyframes flash{from{background:#bfdbfe}to{background:transparent}}
+.sq-error{text-decoration:underline wavy #dc2626;text-underline-offset:3px}
+.sq-warning{text-decoration:underline wavy #d97706;text-underline-offset:3px}
+.sq-review{text-decoration:underline dotted #2563eb;text-underline-offset:3px}
+.probs{flex:none;height:220px;overflow:auto;font-size:.88rem}
+.prob{display:grid;grid-template-columns:20px 1fr max-content;gap:6px;padding:5px 10px;border-bottom:1px solid #eef0f3}
+.prob .ic.error::before{content:&quot;✖&quot;;color:#dc2626;font-size:.8rem}.prob .ic.warning::before{content:&quot;▲&quot;;color:#d97706;font-size:.8rem}.prob .ic.review::before{content:&quot;●&quot;;color:#2563eb;font-size:.8rem}
+.prob .m{font-family:ui-monospace,Menlo,Consolas,monospace}
+.prob .h{grid-column:2/4;color:#5b6475;font-size:.85rem}
+.prob .loc{color:#8a919e;font-size:.82rem}
+.empty{color:#8a919e;padding:10px}
+footer{display:flex;justify-content:space-between;color:#8a919e;font-size:.85rem;padding-bottom:16px}
+footer button{background:none;border:0;color:#8a919e;cursor:pointer;font:inherit;text-decoration:underline}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header class=&quot;wrap&quot;&gt;&lt;h1&gt;Teil 1: Von der Klassenkarte zur Java-Klasse&lt;/h1&gt;&lt;div style=&quot;display:flex;gap:16px;align-items:center&quot;&gt;&lt;button class=&quot;teil&quot; onclick=&quot;parent.postMessage({teil:2},&#x27;*&#x27;)&quot;&gt;Weiter zu Teil 2: Objekt und Konstruktor →&lt;/button&gt;&lt;img src=&quot;data:image/png;base64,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&quot; alt=&quot;BS Info München&quot;&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;main class=&quot;wrap&quot;&gt;
+  &lt;section id=&quot;top&quot; class=&quot;box&quot;&gt;
+    &lt;div class=&quot;lbl&quot;&gt;Anforderung&lt;/div&gt;
+    &lt;p&gt;Für eine Benutzeroberfläche wird eine Klasse &lt;code&gt;Button&lt;/code&gt; benötigt. Jeder Button merkt sich, wo er auf dem Bildschirm liegt: &lt;code&gt;positionX&lt;/code&gt; und &lt;code&gt;positionY&lt;/code&gt; geben die linke obere Ecke an, in ganzen Pixeln. Seine Größe steht in &lt;code&gt;breite&lt;/code&gt; und &lt;code&gt;hoehe&lt;/code&gt;, ebenfalls in ganzen Pixeln.&lt;/p&gt;
+    &lt;p&gt;Auf jedem Button steht ein Text, die &lt;code&gt;beschriftung&lt;/code&gt;. Außerdem muss jeder Button wissen, ob man ihn gerade anklicken kann oder ob er ausgegraut ist: &lt;code&gt;aktiviert&lt;/code&gt;. Methoden werden noch nicht benötigt.&lt;/p&gt;
+    &lt;div class=&quot;task&quot;&gt;Erstelle die Klassenkarte. Beobachte, was aus jeder Zeile im Code wird.&lt;/div&gt;
+  &lt;/section&gt;
+  &lt;div class=&quot;work&quot;&gt;
+    &lt;section id=&quot;left&quot; class=&quot;box&quot;&gt;&lt;/section&gt;
+    &lt;section class=&quot;ide&quot;&gt;
+      &lt;div class=&quot;tabs&quot;&gt;&lt;span&gt;Button.java&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;editor&quot; id=&quot;editor&quot; aria-label=&quot;Quelltext&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;tabs bottom&quot;&gt;&lt;span&gt;Problems (&lt;b id=&quot;pc&quot;&gt;0&lt;/b&gt;)&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;probs&quot; id=&quot;probs&quot;&gt;&lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+&lt;/main&gt;
+&lt;footer class=&quot;wrap&quot;&gt;&lt;span&gt;LF5 AP&lt;/span&gt;&lt;button id=&quot;reset&quot;&gt;Alles zurücksetzen&lt;/button&gt;&lt;/footer&gt;
+
+&lt;script&gt;
+&quot;use strict&quot;;
+const EXPECT = {positionX:&quot;int&quot;,positionY:&quot;int&quot;,breite:&quot;int&quot;,hoehe:&quot;int&quot;,beschriftung:&quot;String&quot;,aktiviert:&quot;boolean&quot;};
+const ORDER = Object.keys(EXPECT);
+const VALID = [&quot;int&quot;,&quot;double&quot;,&quot;boolean&quot;,&quot;char&quot;,&quot;long&quot;,&quot;float&quot;,&quot;short&quot;,&quot;byte&quot;,&quot;String&quot;,&quot;Integer&quot;,&quot;Double&quot;,&quot;Boolean&quot;];
+const PRIM = [&quot;int&quot;,&quot;double&quot;,&quot;boolean&quot;,&quot;char&quot;,&quot;long&quot;,&quot;float&quot;,&quot;short&quot;,&quot;byte&quot;];
+const WHY = {int:&quot;Laut Anforderung ganze Pixel, also eine ganze Zahl.&quot;,String:&quot;Eine Beschriftung ist ein Text.&quot;,boolean:&quot;Es gibt nur zwei Zustände: aktiviert oder nicht.&quot;};
+const KEY = &quot;karte-zu-code-v1&quot;;
+const reduced = window.matchMedia &amp;&amp; matchMedia(&quot;(prefers-reduced-motion: reduce)&quot;).matches;
+
+/* Zustand: shown = was bereits im Code steht (nach der Verwandlung) */
+const fresh = () =&gt; ({mode:&quot;d&quot;, done:false, edit:false, nid:2,
+  d:{cls:&quot;&quot;, attrs:[]}, w:{cls:&quot;&quot;, attrs:[{id:&quot;w0&quot;,raw:&quot;&quot;},{id:&quot;w1&quot;,raw:&quot;&quot;}]}, shown:{}, st:&quot;&quot;});
+let S = fresh();
+try{ const x=JSON.parse(localStorage.getItem(KEY)); if(x &amp;&amp; x.d) S=Object.assign(fresh(),x); }catch(e){}
+const save = () =&gt; { try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} };
+const $ = id =&gt; document.getElementById(id);
+const esc = s =&gt; String(s).replace(/&amp;/g,&quot;&amp;amp;&quot;).replace(/&lt;/g,&quot;&amp;lt;&quot;).replace(/&gt;/g,&quot;&amp;gt;&quot;).replace(/&quot;/g,&quot;&amp;quot;&quot;);
+const isIdent = s =&gt; /^[A-Za-z_$ÄÖÜäöüß][A-Za-z0-9_$ÄÖÜäöüß]*$/.test(s);
+
+/* ---------- Karte lesen ---------- */
+const clsVal = () =&gt; (S.mode===&quot;d&quot; ? S.d.cls : S.w.cls).trim();
+function parseRaw(raw){
+  const s = raw.trim().replace(/;\s*$/,&quot;&quot;);
+  if(!s) return null;
+  if(s.includes(&quot;:&quot;)){ const i=s.indexOf(&quot;:&quot;); return {n:s.slice(0,i).trim(), t:s.slice(i+1).trim(), java:false}; }
+  const p = s.split(/\s+/);
+  if(p.length===2) return {n:p[1], t:p[0], java:true};
+  return {n:s, t:&quot;&quot;, java:false, incomplete:true};
+}
+function rows(){
+  if(S.mode===&quot;d&quot;) return S.d.attrs.map(a=&gt;({id:a.id, n:a.n, t:a.t, java:false, ready:!!a.t}));
+  return S.w.attrs.map(r=&gt;{ const p=parseRaw(r.raw); return p ? {id:r.id, ...p, ready:!!(p.n &amp;&amp; p.t &amp;&amp; !p.incomplete)} : {id:r.id, empty:true}; }).filter(r=&gt;!r.empty);
+}
+
+/* ---------- Probleme (nur für Zeilen, die schon im Code stehen) ---------- */
+const P = (link,where,sev,msg,hint) =&gt; ({link,where,sev,msg,hint});
+function problems(){
+  const out = [];
+  const c = S.shown.cls;
+  if(c){
+    if(!isIdent(c)) out.push(P(&quot;cls&quot;,&quot;code&quot;,&quot;error&quot;,`Syntax error on token &quot;${c}&quot;`,&quot;Ein Name enthält keine Leerzeichen oder Sonderzeichen.&quot;));
+    else if(c!==&quot;Button&quot;) out.push(P(&quot;cls&quot;,&quot;code&quot;,&quot;review&quot;, c[0]!==c[0].toUpperCase()?&quot;Klassenname beginnt mit Kleinbuchstaben&quot;:&quot;Klassenname weicht von der Anforderung ab&quot;, c.toLowerCase()===&quot;button&quot;?&quot;Konvention: Klassennamen beginnen mit einem Großbuchstaben.&quot;:&quot;Eine Klasse ist der Bauplan für einen einzelnen Button.&quot;));
+  }
+  if(S.mode===&quot;w&quot;) S.w.attrs.forEach(r=&gt;{ const p=parseRaw(r.raw); if(p &amp;&amp; p.incomplete &amp;&amp; committed[r.id]) out.push(P(r.id,&quot;card&quot;,&quot;error&quot;,&quot;Datentyp fehlt&quot;,&quot;Schreibweise in der Klassenkarte: name: Datentyp&quot;)); });
+  const seen = {};
+  rows().forEach(r=&gt;{
+    const s = S.shown[r.id]; if(!s) return;
+    const L = r.id;
+    if(!isIdent(s.n)){ out.push(P(L,&quot;code&quot;,&quot;error&quot;,`Syntax error on token &quot;${s.n}&quot;`,&quot;Ein Name enthält keine Leerzeichen oder Sonderzeichen und beginnt nicht mit einer Ziffer.&quot;)); return; }
+    if(s.java) out.push(P(L,&quot;card&quot;,&quot;review&quot;,&quot;Klassenkarte in Java-Schreibweise&quot;,&quot;In UML steht zuerst der Name, dann Doppelpunkt und Datentyp, z. B. breite: int&quot;));
+    if(!VALID.includes(s.t)) out.push(P(L,&quot;code&quot;,&quot;error&quot;,`${s.t} cannot be resolved to a type`,&quot;Primitive Datentypen schreibt man klein (int, boolean), String groß.&quot;));
+    if(seen[s.n]){ out.push(P(L,&quot;code&quot;,&quot;error&quot;,`Duplicate field Button.${s.n}`,&quot;Jedes Attribut darf nur einmal vorkommen.&quot;)); return; }
+    seen[s.n]=1;
+    if(!(s.n in EXPECT)){ const mt=ORDER.find(k=&gt;k.toLowerCase()===s.n.toLowerCase()); out.push(P(L,&quot;code&quot;,&quot;review&quot;,&quot;Bezeichnung weicht von der Anforderung ab&quot;, mt?`Java unterscheidet Groß- und Kleinschreibung. In der Anforderung: ${mt}`:&quot;Diese Eigenschaft steht so nicht in der Anforderung.&quot;)); return; }
+    if(VALID.includes(s.t) &amp;&amp; s.t!==EXPECT[s.n]) out.push(P(L,&quot;code&quot;,&quot;review&quot;,`Datentyp von ${s.n} passt nicht zur Anforderung`, WHY[EXPECT[s.n]]));
+  });
+  return out;
+}
+const RANK = {error:3,warning:2,review:1};
+
+/* ---------- Code ---------- */
+const kw = s =&gt; `&lt;span class=&quot;kw&quot;&gt;${s}&lt;/span&gt;`;
+const typ = t =&gt; PRIM.includes(t) ? kw(esc(t)) : esc(t);
+const clsHtml = c =&gt; `${kw(&quot;public class&quot;)} ${esc(c)} {`;
+const attrHtml = s =&gt; `    ${typ(s.t)} &lt;span class=&quot;fd&quot;&gt;${esc(s.n)}&lt;/span&gt;;`;
+let hidden = null;          // Zeile, deren Text noch unterwegs ist
+function codeLines(){
+  if(!S.shown.cls &amp;&amp; !rows().some(r=&gt;S.shown[r.id])) return [{h:&quot;// Hier entsteht Button.java&quot;, ph:true}];
+  const L = [];
+  L.push(S.shown.cls ? {h:clsHtml(S.shown.cls), link:&quot;cls&quot;} : {h:&#x27;&lt;span style=&quot;color:#b3b9c4&quot;&gt;public class ??? {&lt;/span&gt;&#x27;});
+  rows().forEach(r=&gt;{ const s=S.shown[r.id]; if(s) L.push({h:attrHtml(s), link:r.id}); });
+  L.push({h:&quot;}&quot;});
+  return L;
+}
+function renderCode(){
+  const pr = probs, worst = {};
+  pr.forEach(p=&gt;{ if(p.where!==&quot;code&quot;) return; if(!worst[p.link]||RANK[p.sev]&gt;RANK[worst[p.link].sev]) worst[p.link]=p; });
+  $(&quot;editor&quot;).innerHTML = codeLines().map((l,i)=&gt;{
+    const w = l.link &amp;&amp; worst[l.link];
+    return `&lt;div class=&quot;ln${l.ph?&quot; ph&quot;:&quot;&quot;}${l.link&amp;&amp;l.link===hidden?&quot; hid&quot;:&quot;&quot;}&quot;${l.link?` data-link=&quot;${l.link}&quot;`:&quot;&quot;}${w?` title=&quot;${esc(w.msg)}&quot;`:&quot;&quot;}&gt;&lt;span class=&quot;no&quot;&gt;${i+1}&lt;/span&gt;&lt;span class=&quot;mk ${w?w.sev:&quot;&quot;}&quot;&gt;&lt;/span&gt;&lt;span class=&quot;tx${w?&quot; sq-&quot;+w.sev:&quot;&quot;}&quot;&gt;${l.h}&lt;/span&gt;&lt;/div&gt;`;
+  }).join(&quot;&quot;);
+}
+function renderProbs(){
+  const v = probs.slice().sort((a,b)=&gt;RANK[b.sev]-RANK[a.sev]);
+  $(&quot;pc&quot;).textContent = v.length;
+  const loc = p =&gt; { if(p.where===&quot;card&quot;) return &quot;Klassenkarte&quot;; const i=codeLines().findIndex(l=&gt;l.link===p.link); return `Button.java · Zeile ${i+1}`; };
+  $(&quot;probs&quot;).innerHTML = v.length ? v.map(p=&gt;`&lt;div class=&quot;prob&quot;&gt;&lt;span class=&quot;ic ${p.sev}&quot;&gt;&lt;/span&gt;&lt;span class=&quot;m&quot;&gt;${esc(p.msg)}&lt;/span&gt;&lt;span class=&quot;loc&quot;&gt;${loc(p)}&lt;/span&gt;&lt;span class=&quot;h&quot;&gt;${p.sev===&quot;review&quot;?&quot;Code-Review: &quot;:&quot;&quot;}${esc(p.hint)}&lt;/span&gt;&lt;/div&gt;`).join(&quot;&quot;) : `&lt;div class=&quot;empty&quot;&gt;Keine Einträge.&lt;/div&gt;`;
+}
+function markLeft(){
+  const worst = {};
+  probs.forEach(p=&gt;{ if(!worst[p.link]||RANK[p.sev]&gt;RANK[worst[p.link]]) worst[p.link]=p.sev; });
+  document.querySelectorAll(&quot;#left [data-link]&quot;).forEach(e=&gt;{ e.classList.remove(&quot;p-error&quot;,&quot;p-warning&quot;,&quot;p-review&quot;); const s=worst[e.dataset.link]; if(s) e.classList.add(&quot;p-&quot;+s); });
+}
+let probs = [], committed = {};
+function update(){ probs = problems(); renderCode(); renderProbs(); markLeft(); save(); }
+
+/* ---------- Linke Seite ---------- */
+function isFixed(id){ const r=rows().find(x=&gt;x.id===id), s=S.shown[id]; return !!(r &amp;&amp; s &amp;&amp; r.ready &amp;&amp; s.n===r.n &amp;&amp; s.t===r.t &amp;&amp; s.java===r.java); }
+const clsFixed = () =&gt; !!S.shown.cls &amp;&amp; S.shown.cls===clsVal();
+function rerenderLeft(){
+  const a=document.activeElement, wi=a&amp;&amp;a.dataset?a.dataset.wi:undefined, isCls=a&amp;&amp;a.id===&quot;wcls&quot;, pos=a&amp;&amp;a.selectionStart;
+  renderLeft(); markLeft();
+  const n = isCls ? $(&quot;wcls&quot;) : (wi!==undefined ? left.querySelector(`input[data-wi=&quot;${wi}&quot;]`) : null);
+  if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} }
+}
+const chip = (v,k) =&gt; `&lt;span class=&quot;chip&quot; tabindex=&quot;0&quot; role=&quot;button&quot; data-val=&quot;${esc(v)}&quot; data-kind=&quot;${k}&quot;&gt;${esc(v)}&lt;/span&gt;`;
+const pool = (l,vs,k) =&gt; `&lt;div class=&quot;pool&quot;&gt;&lt;div class=&quot;pl&quot;&gt;${l}&lt;/div&gt;${vs.map(v=&gt;chip(v,k)).join(&quot;&quot;)}&lt;/div&gt;`;
+const slot = (drop,acc,val,ph,i) =&gt; `&lt;span class=&quot;slot${val?&quot; filled&quot;:&quot;&quot;}&quot; tabindex=&quot;0&quot; role=&quot;button&quot; data-drop=&quot;${drop}&quot; data-accept=&quot;${acc}&quot;${i!==undefined?` data-i=&quot;${i}&quot;`:&quot;&quot;}&gt;${val?esc(val):ph}&lt;/span&gt;`;
+function renderLeft(){
+  if(S.done &amp;&amp; !S.edit){
+    $(&quot;left&quot;).innerHTML = `&lt;h3&gt;Klassenkarte&lt;/h3&gt;
+      &lt;div class=&quot;uml clean&quot;&gt;&lt;div class=&quot;cmp name&quot; data-link=&quot;cls&quot;&gt;Button&lt;/div&gt;&lt;div class=&quot;cmp&quot;&gt;${rows().map(r=&gt;`&lt;div class=&quot;row&quot; data-link=&quot;${r.id}&quot;&gt;${esc(r.n)}: ${esc(r.t)}&lt;/div&gt;`).join(&quot;&quot;)}&lt;/div&gt;&lt;div class=&quot;cmp&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;actions&quot;&gt;&lt;span class=&quot;status ok&quot;&gt;Klassenkarte und Klasse sind vollständig.&lt;/span&gt;&lt;button class=&quot;linkbtn&quot; id=&quot;edit&quot;&gt;bearbeiten&lt;/button&gt;&lt;/div&gt;
+      &lt;div class=&quot;note&quot;&gt;Vergleiche Karte und Code Zeile für Zeile: Was hat sich jeweils verändert?&lt;/div&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;teil&quot; onclick=&quot;parent.postMessage({teil:2},&#x27;*&#x27;)&quot;&gt;Weiter zu Teil 2: Objekt und Konstruktor →&lt;/button&gt;&lt;/div&gt;`;
+    return;
+  }
+  const d = S.mode===&quot;d&quot;;
+  const rowsHtml = d
+    ? S.d.attrs.map((a,i)=&gt; isFixed(a.id)
+        ? `&lt;div class=&quot;row fixed&quot; data-link=&quot;${a.id}&quot; data-fix=&quot;${i}&quot; title=&quot;Zum Ändern anklicken&quot;&gt;&lt;span class=&quot;rt&quot;&gt;${esc(a.n)}: ${esc(a.t)}&lt;/span&gt;&lt;button class=&quot;x&quot; data-del=&quot;${i}&quot; title=&quot;Zeile entfernen&quot;&gt;×&lt;/button&gt;&lt;/div&gt;`
+        : `&lt;div class=&quot;row&quot; data-link=&quot;${a.id}&quot;&gt;&lt;span class=&quot;rn&quot;&gt;${esc(a.n)}:&lt;/span&gt; ${slot(&quot;type&quot;,&quot;type&quot;,a.t,&quot;Datentyp&quot;,i)}&lt;button class=&quot;x&quot; data-del=&quot;${i}&quot; title=&quot;Zeile entfernen&quot;&gt;×&lt;/button&gt;&lt;/div&gt;`).join(&quot;&quot;)
+      + `&lt;div class=&quot;dropzone&quot; data-drop=&quot;attrs&quot; data-accept=&quot;name&quot; tabindex=&quot;0&quot; role=&quot;button&quot;&gt;Bezeichnung hierher ziehen&lt;/div&gt;`
+    : S.w.attrs.map((r,i)=&gt; isFixed(r.id)
+        ? `&lt;div class=&quot;row fixed&quot; data-link=&quot;${r.id}&quot; data-fixw=&quot;${i}&quot; title=&quot;Zum Ändern anklicken&quot;&gt;&lt;span class=&quot;rt&quot;&gt;${esc(r.raw.trim())}&lt;/span&gt;&lt;button class=&quot;x&quot; data-del=&quot;${i}&quot; title=&quot;Zeile entfernen&quot;&gt;×&lt;/button&gt;&lt;/div&gt;`
+        : `&lt;div class=&quot;row&quot; data-link=&quot;${r.id}&quot;&gt;&lt;input class=&quot;in&quot; data-wi=&quot;${i}&quot; value=&quot;${esc(r.raw)}&quot; placeholder=&quot;Attribut&quot; autocomplete=&quot;off&quot; spellcheck=&quot;false&quot; autocapitalize=&quot;off&quot;&gt;&lt;button class=&quot;x&quot; data-del=&quot;${i}&quot; title=&quot;Zeile entfernen&quot;&gt;×&lt;/button&gt;&lt;/div&gt;`).join(&quot;&quot;)
+      + `&lt;button class=&quot;add&quot; id=&quot;add&quot;&gt;+ Attribut&lt;/button&gt;`;
+  $(&quot;left&quot;).innerHTML = `
+    &lt;div class=&quot;seg&quot;&gt;&lt;button data-mode=&quot;d&quot; class=&quot;${d?&quot;on&quot;:&quot;&quot;}&quot;&gt;Basis&lt;/button&gt;&lt;button data-mode=&quot;w&quot; class=&quot;${d?&quot;&quot;:&quot;on&quot;}&quot;&gt;Profi&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;uml&quot; id=&quot;card&quot;&gt;
+      &lt;div class=&quot;cmp name&quot; data-link=&quot;cls&quot;&gt;${clsFixed() ? `&lt;span class=&quot;clsfix&quot; data-fixcls title=&quot;Zum Ändern anklicken&quot;&gt;${esc(clsVal())}&lt;/span&gt;` : d ? slot(&quot;cls&quot;,&quot;cls&quot;,S.d.cls,&quot;Klassenname&quot;) : `&lt;input class=&quot;in&quot; id=&quot;wcls&quot; value=&quot;${esc(S.w.cls)}&quot; placeholder=&quot;Klassenname&quot; autocomplete=&quot;off&quot; spellcheck=&quot;false&quot; autocapitalize=&quot;off&quot;&gt;`}&lt;/div&gt;
+      &lt;div class=&quot;cmp&quot;&gt;${rowsHtml}&lt;/div&gt;
+      &lt;div class=&quot;cmp&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    ${d ? `&lt;div class=&quot;pools&quot;&gt;${pool(&quot;Klassenname&quot;,[&quot;Buttons&quot;,&quot;Button&quot;,&quot;button&quot;],&quot;cls&quot;)}${pool(&quot;Bezeichnungen&quot;,[&quot;hoehe&quot;,&quot;positionX&quot;,&quot;beschriftung&quot;,&quot;breite&quot;,&quot;aktiviert&quot;,&quot;positionY&quot;],&quot;name&quot;)}${pool(&quot;Datentypen&quot;,[&quot;int&quot;,&quot;String&quot;,&quot;Int&quot;,&quot;boolean&quot;,&quot;double&quot;,&quot;string&quot;],&quot;type&quot;)}&lt;/div&gt;`
+        : `&lt;p class=&quot;hint&quot;&gt;Mit Enter oder Tab bestätigen. Dann wandert die Zeile in den Code.&lt;/p&gt;`}
+    &lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;primary&quot; id=&quot;check&quot;&gt;Prüfen&lt;/button&gt;&lt;span class=&quot;status no&quot; id=&quot;st&quot;&gt;${esc(S.st)}&lt;/span&gt;&lt;/div&gt;`;
+  sel = null;
+}
+
+/* ---------- Verwandlung: Karte -&gt; Code ---------- */
+let queue = Promise.resolve(); const pend = {};
+const enqueue = fn =&gt; { queue = queue.then(fn).catch(e=&gt;console.error(&quot;morph&quot;,e)); return queue; };
+function measure(parts, font){
+  const m = document.createElement(&quot;div&quot;); m.style.cssText=`position:fixed;left:-9999px;top:0;white-space:pre;font:${font}`;
+  m.innerHTML = parts.map(p=&gt;`&lt;span&gt;${p}&lt;/span&gt;`).join(&quot;&quot;); document.body.appendChild(m);
+  const xs = [...m.children].map(s=&gt;s.offsetLeft), w = m.offsetWidth, h = m.offsetHeight; m.remove(); return {xs,w,h};
+}
+async function morph(rowEl, from, to, link, finalize){
+  /* from/to: Listen von {k, html}; gleiche k wandern, neue erscheinen, fehlende verschwinden */
+  if(reduced || !rowEl){ finalize(); update(); return; }
+  const textEl = rowEl.querySelector(&quot;.rn&quot;) || rowEl.querySelector(&quot;input&quot;) || rowEl;
+  const r = textEl.getBoundingClientRect(), rr = rowEl.getBoundingClientRect();
+  const cs = getComputedStyle($(&quot;editor&quot;));
+  const font = `${cs.fontWeight} ${cs.fontSize} ui-monospace,Menlo,Consolas,monospace`;
+  const A = measure(from.map(p=&gt;p.html), font), B = measure(to.map(p=&gt;p.html), font);
+  const box = document.createElement(&quot;div&quot;); box.className=&quot;morph&quot;;
+  Object.assign(box.style,{left:(rr.left)+&quot;px&quot;,top:(rr.top)+&quot;px&quot;,width:Math.max(rr.width,B.w+16)+&quot;px&quot;,height:rr.height+&quot;px&quot;,font, lineHeight:rr.height+&quot;px&quot;});
+  document.body.appendChild(box);
+  const keys = [...new Set([...from.map(p=&gt;p.k),...to.map(p=&gt;p.k)])];
+  const pad = 8, els = {};
+  keys.forEach(k=&gt;{
+    const fi = from.findIndex(p=&gt;p.k===k), ti = to.findIndex(p=&gt;p.k===k);
+    const s = document.createElement(&quot;span&quot;); s.innerHTML = (ti&gt;=0?to[ti]:from[fi]).html;
+    if(fi&gt;=0 &amp;&amp; ti&gt;=0) s.innerHTML = from[fi].html;
+    s.style.left = pad+&quot;px&quot;; box.appendChild(s); els[k]={s,fi,ti};
+  });
+  const anims = [];
+  keys.forEach(k=&gt;{
+    const {s,fi,ti} = els[k];
+    const x0 = fi&gt;=0 ? A.xs[fi] : (ti&gt;=0?B.xs[ti]:0), x1 = ti&gt;=0 ? B.xs[ti] : x0;
+    const kf = [{transform:`translateX(${x0}px)`,opacity:fi&gt;=0?1:0},{transform:`translateX(${x1}px)`,opacity:ti&gt;=0?1:0}];
+    anims.push(s.animate(kf,{duration:750,easing:&quot;cubic-bezier(.45,0,.2,1)&quot;,fill:&quot;forwards&quot;}).finished);
+  });
+  await Promise.all(anims);
+  keys.forEach(k=&gt;{ const {s,ti}=els[k]; if(ti&gt;=0) s.innerHTML = to[ti].html; });
+  await new Promise(r=&gt;setTimeout(r,350));
+  /* Zielzeile vorbereiten */
+  hidden = link; finalize(); update();
+  const target = document.querySelector(`#editor .ln[data-link=&quot;${link}&quot;] .tx`);
+  if(target){
+    const ed=$(&quot;editor&quot;), ln=target.parentElement;
+    if(ln.offsetTop &lt; ed.scrollTop || ln.offsetTop &gt; ed.scrollTop+ed.clientHeight-30) ed.scrollTop = ln.offsetTop - ed.clientHeight/2;
+    const t = target.getBoundingClientRect(), b = box.getBoundingClientRect();
+    const firstVisible = to.findIndex(()=&gt;true);
+    const dx = t.left - b.left - pad + (B.xs[firstVisible]||0) - (B.xs[0]||0), dy = t.top - b.top + (t.height-b.height)/2;
+    box.style.background=&quot;transparent&quot;; box.style.boxShadow=&quot;none&quot;;
+    await box.animate([{transform:&quot;translate(0,0)&quot;},{transform:`translate(${dx}px,${dy}px)`}],{duration:700,easing:&quot;cubic-bezier(.45,0,.2,1)&quot;,fill:&quot;forwards&quot;}).finished;
+  }
+  box.remove(); hidden = null; renderCode();
+  const ln = document.querySelector(`#editor .ln[data-link=&quot;${link}&quot;]`); if(ln) ln.classList.add(&quot;new&quot;);
+}
+const span = (cls,t) =&gt; `&lt;span class=&quot;${cls}&quot;&gt;${esc(t)}&lt;/span&gt;`;
+function attrParts(n,t,java){
+  const nm = {k:&quot;n&quot;, html:`&lt;span class=&quot;fd&quot;&gt;${esc(n)}&lt;/span&gt;`}, ty = {k:&quot;t&quot;, html: PRIM.includes(t)?`&lt;span class=&quot;kw&quot;&gt;${esc(t)}&lt;/span&gt;`:esc(t)};
+  const from = java ? [{k:&quot;t&quot;,html:esc(t)},{k:&quot;sp&quot;,html:&quot; &quot;},{k:&quot;n&quot;,html:esc(n)}] : [{k:&quot;n&quot;,html:esc(n)},{k:&quot;c&quot;,html:&quot;: &quot;},{k:&quot;t&quot;,html:esc(t)}];
+  const to = [{k:&quot;in&quot;,html:&quot;    &quot;}, ty, {k:&quot;sp&quot;,html:&quot; &quot;}, nm, {k:&quot;semi&quot;,html:&quot;;&quot;}];
+  return {from, to};
+}
+function transformRow(id){
+  const r = rows().find(x=&gt;x.id===id); if(!r || !r.ready) return;
+  const prev = S.shown[id], sig = r.n+&quot;|&quot;+r.t+&quot;|&quot;+r.java;
+  if(prev &amp;&amp; prev.n===r.n &amp;&amp; prev.t===r.t &amp;&amp; prev.java===r.java) return;
+  if(pend[id]===sig) return; pend[id]=sig;
+  enqueue(async()=&gt;{
+    delete pend[id];
+    const el = document.querySelector(`#left .row[data-link=&quot;${id}&quot;]`);
+    const {from,to} = attrParts(r.n,r.t,r.java);
+    await morph(el, from, to, id, ()=&gt;{ S.shown[id]={n:r.n,t:r.t,java:r.java}; rerenderLeft(); });
+  });
+}
+function transformCls(){
+  const c = clsVal(); if(!c || S.shown.cls===c || pend.cls===c) return;
+  pend.cls = c;
+  enqueue(async()=&gt;{
+    delete pend.cls;
+    const el = document.querySelector(&#x27;#left .cmp.name&#x27;);
+    const from = [{k:&quot;c&quot;,html:esc(c)}];
+    const to = [{k:&quot;pc&quot;,html:&#x27;&lt;span class=&quot;kw&quot;&gt;public class&lt;/span&gt; &#x27;},{k:&quot;c&quot;,html:esc(c)},{k:&quot;br&quot;,html:&quot; {&quot;}];
+    await morph(el, from, to, &quot;cls&quot;, ()=&gt;{ S.shown.cls=c; rerenderLeft(); });
+  });
+}
+function forget(id){ delete S.shown[id]; }
+
+/* ---------- Prüfen ---------- */
+function check(){
+  if(S.mode===&quot;w&quot;) S.w.attrs.forEach(r=&gt;committed[r.id]=1);
+  transformCls(); rows().forEach(r=&gt;transformRow(r.id));
+  enqueue(async()=&gt;{
+    update();
+    let msg = &quot;&quot;;
+    const R = rows();
+    if(probs.length) msg = &quot;Unter Problems stehen noch Einträge.&quot;;
+    else if(!S.shown.cls) msg = &quot;Der Klassenname fehlt.&quot;;
+    else if(R.some(r=&gt;!r.ready)) msg = &quot;Bei mindestens einem Attribut fehlt der Datentyp.&quot;;
+    else { const miss = ORDER.filter(n=&gt;!R.some(r=&gt;r.n===n &amp;&amp; r.t===EXPECT[n])); if(miss.length) msg = `In der Anforderung ${miss.length===1?&quot;steht noch eine weitere Eigenschaft&quot;:&quot;stehen noch &quot;+miss.length+&quot; weitere Eigenschaften&quot;} des Buttons.`; }
+    S.st = msg;
+    if(!msg){ S.done=true; S.edit=false; }
+    renderLeft(); update();
+  });
+}
+
+/* ---------- Bedienung ---------- */
+let sel=null, drag=null, suppress=false;
+function arm(on){ $(&quot;left&quot;).classList.toggle(&quot;armed&quot;,!!on); document.querySelectorAll(&quot;#left [data-accept]&quot;).forEach(z=&gt;{ if(on &amp;&amp; z.dataset.accept===on.kind) z.setAttribute(&quot;data-ok&quot;,&quot;&quot;); else z.removeAttribute(&quot;data-ok&quot;); }); }
+function drop(zone,val,kind){
+  if(!zone || zone.dataset.accept!==kind) return;
+  const i=+zone.dataset.i;
+  if(zone.dataset.drop===&quot;cls&quot;){ S.d.cls=val; renderLeft(); update(); transformCls(); }
+  else if(zone.dataset.drop===&quot;attrs&quot;){ S.d.attrs.push({id:&quot;d&quot;+(S.nid++),n:val,t:&quot;&quot;}); renderLeft(); update(); }
+  else if(zone.dataset.drop===&quot;type&quot;){ S.d.attrs[i].t=val; renderLeft(); update(); transformRow(S.d.attrs[i].id); }
+}
+const left=$(&quot;left&quot;);
+left.addEventListener(&quot;pointerdown&quot;,e=&gt;{ const c=e.target.closest(&quot;.chip&quot;); if(c&amp;&amp;e.button===0) drag={c,x:e.clientX,y:e.clientY,g:null,over:null}; });
+window.addEventListener(&quot;pointermove&quot;,e=&gt;{
+  if(!drag) return;
+  if(!drag.g){ if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)&lt;6) return; drag.g=drag.c.cloneNode(true); drag.g.classList.add(&quot;ghost&quot;); document.body.appendChild(drag.g); arm({kind:drag.c.dataset.kind}); }
+  e.preventDefault(); drag.g.style.left=(e.clientX-20)+&quot;px&quot;; drag.g.style.top=(e.clientY-14)+&quot;px&quot;;
+  const z=document.elementFromPoint(e.clientX,e.clientY), zone=z&amp;&amp;z.closest(&quot;[data-accept]&quot;);
+  if(drag.over&amp;&amp;drag.over!==zone) drag.over.classList.remove(&quot;hover-drop&quot;);
+  if(zone&amp;&amp;zone.dataset.accept===drag.c.dataset.kind){ zone.classList.add(&quot;hover-drop&quot;); drag.over=zone; } else drag.over=null;
+},{passive:false});
+window.addEventListener(&quot;pointerup&quot;,e=&gt;{
+  if(!drag) return; const d=drag; drag=null; if(!d.g) return;
+  d.g.remove(); arm(null); suppress=true; setTimeout(()=&gt;suppress=false,0);
+  const z=document.elementFromPoint(e.clientX,e.clientY); drop(z&amp;&amp;z.closest(&quot;[data-accept]&quot;),d.c.dataset.val,d.c.dataset.kind);
+});
+left.addEventListener(&quot;click&quot;,e=&gt;{
+  if(suppress) return;
+  const t=e.target, c=t.closest(&quot;.chip&quot;);
+  if(c){ if(sel&amp;&amp;sel.el===c){ c.classList.remove(&quot;sel&quot;); sel=null; arm(null); return; } document.querySelectorAll(&quot;.chip.sel&quot;).forEach(x=&gt;x.classList.remove(&quot;sel&quot;)); c.classList.add(&quot;sel&quot;); sel={el:c,val:c.dataset.val,kind:c.dataset.kind}; arm(sel); return; }
+  if(!t.closest(&quot;.x&quot;)){
+    const fx=t.closest(&quot;[data-fix]&quot;);
+    if(fx){ const a=S.d.attrs[+fx.dataset.fix]; a.t=&quot;&quot;; forget(a.id); renderLeft(); update(); return; }
+    const fw=t.closest(&quot;[data-fixw]&quot;);
+    if(fw){ const i=+fw.dataset.fixw, r=S.w.attrs[i]; forget(r.id); delete committed[r.id]; renderLeft(); update(); const n=left.querySelector(`input[data-wi=&quot;${i}&quot;]`); if(n){ n.focus(); n.setSelectionRange(n.value.length,n.value.length); } return; }
+    if(t.closest(&quot;[data-fixcls]&quot;)){ delete S.shown.cls; if(S.mode===&quot;d&quot;) S.d.cls=&quot;&quot;; renderLeft(); update(); if(S.mode===&quot;w&quot;){ const n=$(&quot;wcls&quot;); n.focus(); } return; }
+  }
+  const z=t.closest(&quot;[data-accept]&quot;);
+  if(z){ if(sel) drop(z,sel.val,sel.kind); else if(z.dataset.drop===&quot;type&quot;){ const a=S.d.attrs[+z.dataset.i]; a.t=&quot;&quot;; forget(a.id); renderLeft(); update(); } else if(z.dataset.drop===&quot;cls&quot;){ S.d.cls=&quot;&quot;; delete S.shown.cls; renderLeft(); update(); } return; }
+  const m=t.closest(&quot;[data-mode]&quot;);
+  if(m &amp;&amp; S.mode!==m.dataset.mode){
+    if(m.dataset.mode===&quot;w&quot;){ if(!S.w.cls &amp;&amp; S.d.cls) S.w.cls=S.d.cls; if(S.w.attrs.every(r=&gt;!r.raw.trim()) &amp;&amp; S.d.attrs.length) S.w.attrs=S.d.attrs.map(a=&gt;({id:a.id,raw:a.t?`${a.n}: ${a.t}`:a.n})); }
+    else { if(!S.d.cls &amp;&amp; S.w.cls) S.d.cls=S.w.cls; }
+    S.mode=m.dataset.mode; renderLeft(); update(); return;
+  }
+  const del=t.closest(&quot;[data-del]&quot;);
+  if(del){ const i=+del.dataset.del, arr=S.mode===&quot;d&quot;?S.d.attrs:S.w.attrs; forget(arr[i].id); arr.splice(i,1); if(S.mode===&quot;w&quot;&amp;&amp;!arr.length) arr.push({id:&quot;w&quot;+(S.nid++),raw:&quot;&quot;}); renderLeft(); update(); return; }
+  if(t.id===&quot;add&quot;){ S.w.attrs.push({id:&quot;w&quot;+(S.nid++),raw:&quot;&quot;}); renderLeft(); update(); const ins=left.querySelectorAll(&quot;input[data-wi]&quot;); ins[ins.length-1].focus(); return; }
+  if(t.id===&quot;check&quot;) return check();
+  if(t.id===&quot;edit&quot;){ S.edit=true; renderLeft(); update(); }
+});
+left.addEventListener(&quot;keydown&quot;,e=&gt;{
+  const t=e.target;
+  if((e.key===&quot;Enter&quot;||e.key===&quot; &quot;) &amp;&amp; t.matches(&quot;.chip,.slot,.dropzone&quot;)){ e.preventDefault(); t.click(); return; }
+  if(e.key===&quot;Enter&quot; &amp;&amp; t.matches(&quot;input&quot;)){ e.preventDefault(); commit(t); const all=[...left.querySelectorAll(&quot;input&quot;)]; const n=all[all.indexOf(t)+1]; if(n) n.focus(); else if(t.dataset.wi!==undefined) $(&quot;add&quot;).click(); }
+});
+left.addEventListener(&quot;input&quot;,e=&gt;{
+  const t=e.target;
+  if(t.id===&quot;wcls&quot;){ S.w.cls=t.value; }
+  else if(t.dataset.wi!==undefined){ const r=S.w.attrs[+t.dataset.wi]; r.raw=t.value; delete committed[r.id]; }
+  update();
+});
+left.addEventListener(&quot;focusout&quot;,e=&gt;{ if(e.target.matches(&quot;input&quot;)) commit(e.target); });
+function commit(t){
+  if(t.id===&quot;wcls&quot;){ if(t.value.trim()) transformCls(); else { delete S.shown.cls; update(); } return; }
+  const r=S.w.attrs[+t.dataset.wi]; if(!r) return;
+  if(!r.raw.trim()){ forget(r.id); update(); return; }
+  committed[r.id]=1; update(); transformRow(r.id);
+}
+let hl=null;
+document.addEventListener(&quot;mouseover&quot;,e=&gt;{
+  const l=e.target.closest&amp;&amp;e.target.closest(&quot;[data-link]&quot;), k=l?l.dataset.link:null;
+  if(k===hl) return; document.querySelectorAll(&quot;.lk&quot;).forEach(x=&gt;x.classList.remove(&quot;lk&quot;));
+  hl=k; if(k) document.querySelectorAll(`[data-link=&quot;${k}&quot;]`).forEach(x=&gt;x.classList.add(&quot;lk&quot;));
+});
+$(&quot;reset&quot;).onclick=()=&gt;{ if(confirm(&quot;Alle Eingaben löschen?&quot;)){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); } };
+renderLeft(); update();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+<iframe id="t2" class="hidden" title="Teil 2: Objekt und Konstruktor" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;de&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Objekt und Konstruktor – zum Nachlernen&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+html{font-size:min(1.75vh,1vw)}
+body{margin:0;height:100vh;overflow:hidden;font-family:system-ui,-apple-system,&quot;Segoe UI&quot;,Arial,sans-serif;background:#eef0f4;color:#1f2937;display:grid;grid-template-rows:auto 1fr}
+.mono{font-family:ui-monospace,Menlo,Consolas,&quot;Courier New&quot;,monospace}
+
+/* Kopfzeile */
+.bar{position:relative;z-index:90;display:flex;align-items:center;gap:1.2rem;padding:.55rem 1.4rem;background:#fff;border-bottom:1px solid #d5d9e0}
+.bar h1{margin:0;font-size:1.35rem;color:#1f3a93;font-weight:650;white-space:nowrap}
+.scenes{display:flex;gap:.3rem}
+.scenes button{border:0;background:none;font:inherit;font-size:1rem;color:#6b7280;padding:.35rem .7rem;border-radius:.4rem;cursor:pointer}
+.scenes button.on{background:#1f3a93;color:#fff;font-weight:600}
+.ctl{margin-left:auto;display:flex;align-items:center;gap:.6rem}
+.ctl button{font:inherit;font-size:1.05rem;border:1px solid #b9c2d0;background:#fff;border-radius:.4rem;padding:.25rem .8rem;cursor:pointer;color:#1f3a93}
+.ctl span{font-size:.95rem;color:#6b7280;min-width:5.5rem;text-align:center}
+.bar img{height:2rem;margin-left:.6rem}
+
+/* Bühne */
+.stage{display:grid;grid-template-columns:1fr 1.15fr 1fr;grid-template-rows:minmax(0,1.25fr) minmax(0,1fr);gap:1rem;padding:1rem 1.4rem;min-height:0}
+.panel{background:#fff;border:1px solid #d5d9e0;border-radius:.6rem;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.ph{font-size:.95rem;font-weight:650;color:#1f3a93;padding:.5rem .9rem;border-bottom:1px solid #e5e7eb;display:flex;justify-content:space-between;align-items:baseline}
+.ph small{font-weight:400;color:#6b7280}
+
+/* Code */
+.files{flex:1;min-height:0;display:flex;flex-direction:column;gap:.7rem;padding:.7rem;overflow:hidden}
+.file{flex:none}
+.file{border:1px solid #d5d9e0;border-radius:.4rem;overflow:hidden}
+.file .fh{background:#e9ecf1;font-size:.85rem;padding:.2rem .7rem;color:#374151;display:flex;justify-content:space-between}
+.file .fh b{font-weight:600}
+.code{padding:.35rem 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:var(--cs,.95rem);line-height:1.42}
+.ln{display:flex;white-space:pre;position:relative}
+.ln .no{width:2.2rem;flex:none;text-align:right;padding-right:.5rem;color:#a3a9b5}
+.ln .tx{padding-right:.6rem}
+.ln.cur{background:#fff3c4}
+.ln.cur .no{color:#1f2937;font-weight:700}
+.ln.cur .no::before{content:&quot;▶ &quot;;color:#d97706}
+.ln.cur.seg-mode{background:#fffbea}
+.seg.on{background:#fcd34d;border-radius:.2rem;box-shadow:0 0 0 .12rem #fcd34d}
+.kw{color:#7f0055;font-weight:700}.st{color:#2a00ff}.fd{color:#0000c0}
+
+/* Speicher */
+.mem{position:relative;flex:1;padding:.9em;overflow:hidden;font-size:var(--msz,1rem);min-height:0}
+.mem .cols{display:grid;grid-auto-flow:column;grid-template-rows:auto auto 3.2em auto;column-gap:2em;justify-content:start;justify-items:center}
+.mem .ol{align-self:end;justify-self:start;margin-bottom:.3em}
+.mem .lab{justify-self:start;font-size:.85em;color:#6b7280;text-transform:uppercase;letter-spacing:.05em}
+.tag{border:2px solid #1f2937;border-radius:.4em;padding:.35em .9em 1.1em .9em;text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.1em;background:#fff;position:relative}
+.tag .ty{display:block;font-size:.75em;color:#6b7280;font-family:system-ui,sans-serif}
+.tag.empty::after{content:&quot;zeigt auf nichts&quot;;display:block;font-size:.72em;color:#9aa1ad;font-family:system-ui,sans-serif}
+.card{border:2px solid #1f2937;background:#fff;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.05em;min-width:13em}
+.card.building{border-style:dashed;border-color:#6b7280}
+.card .ch{border-bottom:2px solid #1f2937;text-align:center;padding:.25em .5em;text-decoration:underline;text-underline-offset:.2em}
+.card.building .ch{border-bottom-style:dashed;border-bottom-color:#6b7280}
+.card .ch small{text-decoration:none;display:inline-block;color:#6b7280;font-family:system-ui,sans-serif;font-size:.72em;margin-left:.4em}
+.card .fs{padding:.3em .6em}
+.f{display:flex;justify-content:space-between;gap:1em;padding:.05em .2em;border-radius:.2em}
+.f .v{font-weight:700;color:#111827}
+.f.def .v{font-weight:400;color:#9aa1ad;font-style:italic}
+.f.flash{animation:flash 1s ease-out}
+@keyframes flash{from{background:#bfdbfe}to{background:transparent}}
+.legend{position:absolute;left:.9em;bottom:.6em;font-size:.78em;color:#6b7280}
+.legend i{color:#9aa1ad}
+svg.arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+svg.arrows path.a{fill:none;stroke:#1f3a93;stroke-width:2.5}
+svg.arrows circle{fill:#1f3a93}
+
+/* Bildschirm */
+.screen{flex:1;padding:.8rem;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:0}
+.win{width:100%;border:1px solid #b9c2d0;border-radius:.4rem;overflow:hidden}
+.win .wt{background:#e9ecf1;font-size:.8rem;padding:.15rem .6rem;color:#374151}
+canvas{display:block;width:100%;height:auto;background:#fff}
+
+
+/* Animationsobjekte */
+.bubble{position:fixed;z-index:50;pointer-events:none;background:#1f3a93;color:#fff;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1rem;padding:.15rem .5rem;border-radius:.3rem;box-shadow:0 .3rem .8rem rgba(0,0,0,.25);white-space:nowrap}
+.stamp{position:fixed;z-index:50;pointer-events:none;border:2px dashed #1f3a93;background:rgba(219,234,254,.85);border-radius:.2rem;display:flex;align-items:center;justify-content:center;font-family:ui-monospace,Menlo,Consolas,monospace;color:#1f3a93;font-weight:700}
+
+
+/* Lernfassung */
+.teil{font:inherit;font-size:.9rem;font-weight:600;border:1px solid #1f3a93;background:#fff;color:#1f3a93;border-radius:6px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.teil:hover{background:#eef2fb}
+
+.ctl button:disabled{opacity:.35;cursor:default}
+.prog{height:.25rem;background:#e5e7eb;border-radius:.2rem;overflow:hidden;width:7rem}
+.prog i{display:block;height:100%;background:#1f3a93;width:0}
+.pcode{grid-row:1/3}
+.pscr .screen{flex:1;min-height:0;padding:.6rem;display:flex;justify-content:center;align-items:center}
+.pscr .win{width:auto}
+.pscr canvas{width:auto}
+.expl{grid-column:2/4}
+.ex{flex:1;overflow:auto;padding:.9rem 1.4rem;font-size:1.05rem;line-height:1.5}
+.ex .one{max-width:62rem}
+.ex .two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2.5rem;align-items:start}
+.ex .two .r&gt;*:first-child{margin-top:0}
+.ex .r .side&gt;p.sub:first-child{margin-top:0}
+.ex ul.sum{columns:2;column-gap:2.5rem}
+.ex ul.sum li{break-inside:avoid}
+.ex code.u{text-decoration:underline;text-underline-offset:.2em}
+.mini .mb.ctor{border-top:1.5px solid #1f2937;background:#fff7d6}
+.ex h2{margin:0 0 .5rem;font-size:1.2rem;color:#1f3a93}
+.ex p{margin:0 0 .6rem}
+.ex p.sub{font-weight:700;margin-top:.9rem;color:#1f3a93}
+.ex p.hint{font-size:.9rem;color:#6b7280}
+.ex ul{margin:.2rem 0 .7rem;padding-left:1.3rem}
+.ex li{margin:.15rem 0}
+.ex code,.qt code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f1f3f6;padding:0 .25rem;border-radius:.2rem;font-size:.95em}
+.merke{border-left:.25rem solid #1f3a93;background:#eef2fb;padding:.5rem .8rem;margin:.6rem 0;border-radius:0 .3rem .3rem 0}
+.merke&gt;b:first-child{display:block;color:#1f3a93;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em}
+.cards2{display:flex;gap:2rem;margin:.5rem 0 0}
+.cards2&gt;div{display:flex;flex-direction:column;gap:.35rem;align-items:flex-start}
+.cards2 span{font-size:.9rem}.cards2 small{color:#6b7280}
+.mini{border:1.5px solid #1f2937;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;min-width:7rem}
+.mini .mh{text-align:center;border-bottom:1.5px solid #1f2937;padding:.1rem .4rem;font-weight:600}
+.mini .mh.u{text-decoration:underline;font-weight:400}
+.mini .mb{padding:.2rem .4rem}
+.qt{font-size:1.1rem;font-weight:600;margin-bottom:.7rem}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.opt{display:flex;gap:.8rem;align-items:flex-start;text-align:left;font:inherit;font-size:1rem;background:#fff;border:2px solid #d5d9e0;border-radius:.45rem;padding:.5rem .8rem;cursor:pointer;color:#1f2937}
+.opt:hover:not(:disabled){border-color:#1f3a93}
+.opt b{color:#1f3a93}
+.opt.right{border-color:#15803d;background:#ecfdf3}
+.opt.wrong{border-color:#dc2626;background:#fef2f2}
+.opt.dim{opacity:.45}
+.opt:disabled{cursor:default}
+.why{margin-top:.8rem;padding:.6rem .8rem;border-radius:.4rem;font-size:.98rem}
+.why.ok{background:#ecfdf3;border:1px solid #bbe5c9}
+.why.no{background:#fff7ed;border:1px solid #fed7aa}
+.linkbtn{margin-top:.7rem;background:none;border:0;color:#6b7280;text-decoration:underline;cursor:pointer;font:inherit;font-size:.9rem;padding:0}
+.exnav{display:flex;justify-content:space-between;gap:.6rem;padding:.6rem 1rem;border-top:1px solid #e5e7eb}
+.exnav button{font:inherit;font-size:1rem;border-radius:.4rem;padding:.4rem 1rem;cursor:pointer}
+.exnav #prev2{background:#fff;border:1px solid #b9c2d0;color:#1f3a93}
+.exnav #next2{background:#1f3a93;border:0;color:#fff;font-weight:600}
+.exnav button:disabled{opacity:.35;cursor:default}
+.sum li{margin:.35rem 0}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;bar&quot;&gt;
+  &lt;button class=&quot;teil&quot; onclick=&quot;parent.postMessage({teil:1},&#x27;*&#x27;)&quot;&gt;← Teil 1&lt;/button&gt;
+  &lt;h1&gt;Teil 2: Objekt und Konstruktor&lt;/h1&gt;
+  &lt;div class=&quot;scenes&quot; id=&quot;scenes&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;ctl&quot;&gt;&lt;button id=&quot;prev&quot; title=&quot;zurück (←)&quot;&gt;◀&lt;/button&gt;&lt;span id=&quot;cnt&quot;&gt;&lt;/span&gt;&lt;div class=&quot;prog&quot;&gt;&lt;i id=&quot;prog&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;button id=&quot;next&quot; title=&quot;weiter (→)&quot;&gt;▶&lt;/button&gt;&lt;/div&gt;
+  &lt;img src=&quot;data:image/png;base64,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&quot; alt=&quot;BS Info München&quot;&gt;
+&lt;/div&gt;
+&lt;div class=&quot;stage&quot;&gt;
+  &lt;section class=&quot;panel pcode&quot;&gt;&lt;div class=&quot;ph&quot;&gt;Code&lt;/div&gt;&lt;div class=&quot;files&quot; id=&quot;files&quot;&gt;&lt;/div&gt;&lt;/section&gt;
+  &lt;section class=&quot;panel&quot;&gt;&lt;div class=&quot;ph&quot;&gt;Speicher &lt;small&gt;grau kursiv = Standardwert · gestrichelt = wird gerade erzeugt&lt;/small&gt;&lt;/div&gt;
+    &lt;div class=&quot;mem&quot; id=&quot;mem&quot;&gt;&lt;/div&gt;&lt;/section&gt;
+  &lt;section class=&quot;panel pscr&quot;&gt;&lt;div class=&quot;ph&quot;&gt;Bildschirm&lt;/div&gt;
+    &lt;div class=&quot;screen&quot; id=&quot;scr&quot;&gt;&lt;div class=&quot;win&quot;&gt;&lt;div class=&quot;wt&quot;&gt;Leinwand&lt;/div&gt;&lt;canvas id=&quot;cv&quot; width=&quot;660&quot; height=&quot;450&quot;&gt;&lt;/canvas&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+  &lt;section class=&quot;panel expl&quot;&gt;&lt;div class=&quot;ex&quot; id=&quot;ex&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;exnav&quot;&gt;&lt;button id=&quot;prev2&quot;&gt;◀ Zurück&lt;/button&gt;&lt;button id=&quot;next2&quot;&gt;Weiter ▶&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;/div&gt;
+&lt;script&gt;
+&quot;use strict&quot;;
+/* ================= Programme ================= */
+const DEF = {positionX:0,positionY:0,breite:0,hoehe:0,beschriftung:null,aktiviert:false};
+const ATTR = Object.keys(DEF);
+const BTN = [&quot;public class Button {&quot;,&quot;    int positionX;&quot;,&quot;    int positionY;&quot;,&quot;    int breite;&quot;,&quot;    int hoehe;&quot;,&quot;    String beschriftung;&quot;,&quot;    boolean aktiviert;&quot;,&quot;}&quot;];
+const START = {positionX:40,positionY:40,breite:160,hoehe:50,beschriftung:&quot;Neu&quot;,aktiviert:true};
+const BTN_K = [...BTN.slice(0,7),&quot;&quot;,&quot;    Button() {&quot;,...ATTR.map(a=&gt;`        ${a} = ${lit(START[a])};`),&quot;    }&quot;,&quot;}&quot;];
+const KLINE = a =&gt; 9 + ATTR.indexOf(a);
+function lit(v){ return typeof v===&quot;string&quot; ? `&quot;${v}&quot;` : String(v); }
+
+const HEAD = [&quot;public class Test {&quot;,&quot;    public static void main(String[] args) {&quot;,&quot;        Leinwand leinwand = new Leinwand();&quot;];
+const TAIL = [&quot;    }&quot;,&quot;}&quot;];
+const objLine = n =&gt; `        ⟦Button ${n}⟧⟦ = ⟧⟦new Button()⟧;`;
+const setLine = (n,a,v) =&gt; `        ${n}.${a} = ${lit(v)};`;
+const drawLine = n =&gt; `        leinwand.zeichne(${n});`;
+const BEZ = {positionX:200,positionY:150,breite:240,hoehe:60,beschriftung:&quot;Bezahlen&quot;,aktiviert:true};
+const ABB = {positionX:200,positionY:250,breite:240,hoehe:60,beschriftung:&quot;Abbrechen&quot;,aktiviert:false};
+const A1 = [...HEAD, objLine(&quot;btnBezahlen&quot;), drawLine(&quot;btnBezahlen&quot;), ...ATTR.map(a=&gt;setLine(&quot;btnBezahlen&quot;,a,BEZ[a])), drawLine(&quot;btnBezahlen&quot;)];
+const A2 = [...A1, objLine(&quot;btnAbbrechen&quot;), ...ATTR.map(a=&gt;setLine(&quot;btnAbbrechen&quot;,a,ABB[a])), drawLine(&quot;btnAbbrechen&quot;)];
+const B1 = [...HEAD, objLine(&quot;btn1&quot;), objLine(&quot;btn2&quot;), objLine(&quot;btn3&quot;), drawLine(&quot;btn1&quot;), drawLine(&quot;btn2&quot;), drawLine(&quot;btn3&quot;)];
+
+/* ================= Bausteine für Schritte ================= */
+const hl = (f,l,s,to) =&gt; ({op:&quot;hl&quot;,f,l,s,to});
+const sets = (n,id,vals,first) =&gt; ATTR.map((a,i)=&gt;[hl(&quot;T&quot;,first+i), {op:&quot;set&quot;,id,a,v:vals[a],via:n}]).flat();
+const ctor = id =&gt; [hl(&quot;B&quot;,8), ...ATTR.map(a=&gt;[hl(&quot;B&quot;,KLINE(a)), {op:&quot;set&quot;,id,a,v:START[a],ctor:true}]).flat(), hl(&quot;B&quot;,15)];
+const create = (n,id,l,withCtor) =&gt; [hl(&quot;T&quot;,l,0), {op:&quot;var&quot;,n}, hl(&quot;T&quot;,l,2), {op:&quot;new&quot;,n,id}, ...(withCtor?ctor(id):[]), hl(&quot;T&quot;,l,1), {op:&quot;link&quot;,n,id}];
+const Q = (mark, text, opts, ok, why) =&gt; ({ops:mark, q:{text,opts,ok,why}});
+const merke = h =&gt; `&lt;div class=&quot;merke&quot;&gt;&lt;b&gt;Merke&lt;/b&gt;&lt;div&gt;${h}&lt;/div&gt;&lt;/div&gt;`;
+const karten = `&lt;div class=&quot;cards2&quot;&gt;
+  &lt;div&gt;&lt;div class=&quot;mini&quot;&gt;&lt;div class=&quot;mh&quot;&gt;Button&lt;/div&gt;&lt;div class=&quot;mb&quot;&gt;breite: int&lt;br&gt;…&lt;/div&gt;&lt;/div&gt;&lt;span&gt;Klassenkarte&lt;/span&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;div class=&quot;mini&quot;&gt;&lt;div class=&quot;mh u&quot;&gt;: Button&lt;/div&gt;&lt;div class=&quot;mb&quot;&gt;breite = 0&lt;br&gt;…&lt;/div&gt;&lt;/div&gt;&lt;span&gt;Objektkarte&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;`;
+
+const SCENES = [
+ { title:&quot;Objekt erzeugen&quot;, btn:BTN, test:A1, steps:[
+   {ops:[hl(&quot;T&quot;,2)], t:&quot;Zwei Dateien&quot;, ex:`&lt;p&gt;&lt;b&gt;Button.java&lt;/b&gt; ist der &lt;b&gt;Bauplan&lt;/b&gt; (die Klasse). Er legt fest, welche Attribute jeder Button hat – aber noch keine Werte.&lt;/p&gt;
+     &lt;p&gt;&lt;b&gt;Test.java&lt;/b&gt; ist das Programm. Es wird Zeile für Zeile ausgeführt. Die gelbe Markierung zeigt, wo das Programm gerade ist.&lt;/p&gt;
+     &lt;p&gt;Zeile 3 öffnet die Leinwand, das Fenster rechts. Auch die Leinwand ist ein Objekt. Damit es übersichtlich bleibt, ist sie im Speicher nicht dargestellt.&lt;/p&gt;`},
+   {ops:[hl(&quot;T&quot;,3,0), {op:&quot;var&quot;,n:&quot;btnBezahlen&quot;}], t:&quot;Eine Variable entsteht&quot;, ex:`&lt;p&gt;&lt;code&gt;Button btnBezahlen&lt;/code&gt; legt eine &lt;b&gt;Variable&lt;/b&gt; an. Der Datentyp &lt;code&gt;Button&lt;/code&gt; legt fest: Diese Variable kann auf ein Objekt der Klasse Button zeigen.&lt;/p&gt;
+     &lt;p&gt;Noch gibt es aber kein Objekt. Die Variable zeigt auf nichts.&lt;/p&gt;`},
+   Q([hl(&quot;T&quot;,3,2)], &quot;Welche Werte hat das neue Objekt direkt nach &lt;code&gt;new Button()&lt;/code&gt;?&quot;,
+     [&quot;Gar keine – die Felder sind leer&quot;,&quot;Die Werte aus der Klassenkarte&quot;,&quot;0, null und false&quot;],2,
+     &quot;Java gibt jedem Attribut sofort einen &lt;b&gt;Standardwert&lt;/b&gt;: Zahlen bekommen 0, Wahrheitswerte false und Texte (String) null, das heißt „kein Wert“. Leer bleibt nichts. Die Klassenkarte enthält nur Datentypen, keine Werte.&quot;),
+   {ops:[hl(&quot;T&quot;,3,2), {op:&quot;new&quot;,n:&quot;btnBezahlen&quot;,id:1}], t:&quot;new erzeugt ein Objekt&quot;, ex:`&lt;p&gt;&lt;code&gt;new Button()&lt;/code&gt; baut nach dem Bauplan ein neues &lt;b&gt;Objekt&lt;/b&gt; im Speicher. Jedes Attribut bekommt seinen Standardwert (grau).&lt;/p&gt;
+     &lt;p&gt;Button.java hat keinen eigenen Konstruktor. Deshalb ergänzt Java automatisch einen leeren, der keine Werte setzt.&lt;/p&gt;
+     &lt;p&gt;&lt;code class=&quot;u&quot;&gt;: Button&lt;/code&gt; heißt: ein Objekt der Klasse Button. Einen eigenen Namen hat das Objekt nicht – den trägt die Variable, die darauf zeigt. Oft schreibt man vereinfacht &lt;code class=&quot;u&quot;&gt;btnBezahlen : Button&lt;/code&gt; in die Karte, wie im Skript.&lt;/p&gt;
+     &lt;div class=&quot;side&quot;&gt;&lt;p class=&quot;sub&quot;&gt;Die Objektkarte&lt;/p&gt;
+     &lt;p&gt;In UML zeichnet man ein Objekt als &lt;b&gt;Objektkarte&lt;/b&gt;. Der Kopf ist &lt;u&gt;unterstrichen&lt;/u&gt;. Daran erkennst du: Das ist ein konkretes Objekt, kein Bauplan.&lt;/p&gt;${karten}
+&lt;/div&gt;`},
+   {ops:[hl(&quot;T&quot;,3,1), {op:&quot;link&quot;,n:&quot;btnBezahlen&quot;,id:1}], t:&quot;= speichert eine Referenz&quot;, ex:`&lt;p&gt;Das &lt;code&gt;=&lt;/code&gt; ist eine &lt;b&gt;Zuweisung&lt;/b&gt;: Die Variable btnBezahlen bekommt einen Verweis auf das neue Objekt. Diesen Verweis nennt man &lt;b&gt;Referenz&lt;/b&gt;.&lt;/p&gt;
+     &lt;p&gt;Stell dir die Referenz wie eine Adresse vor: In der Variable steht nicht das Objekt selbst, sondern wo es im Speicher liegt. Der Pfeil zeigt diese Referenz.&lt;/p&gt;
+     ${merke(&quot;Variable und Objekt sind zwei verschiedene Dinge. Die Variable enthält eine Referenz, die auf das Objekt zeigt.&quot;)}`},
+   {ops:[hl(&quot;T&quot;,4), {op:&quot;draw&quot;,id:1}], t:&quot;Zeichnen&quot;, ex:`&lt;p&gt;&lt;code&gt;leinwand.zeichne(btnBezahlen)&lt;/code&gt;: Die Leinwand folgt der Referenz und zeichnet das Objekt mit seinen aktuellen Werten.&lt;/p&gt;
+     &lt;p&gt;Breite und Höhe sind 0. Deshalb ist nichts zu sehen. Das rote Kreuz markiert nur, wo der Button wäre.&lt;/p&gt;
+     &lt;p class=&quot;hint&quot;&gt;Hinweis: In Eclipse kann die Leinwand Rechtecke, Kreise, Linien und Texte zeichnen. Der Button ist hier nur ein Beispiel.&lt;/p&gt;`},
+ ]},
+ { title:&quot;Werte setzen&quot;, cont:true, btn:BTN, test:A1, steps:[
+   {ops:[hl(&quot;T&quot;,5)], t:&quot;Werte aus dem Entwurf&quot;, ex:`&lt;p&gt;Jetzt bekommt das Objekt Schritt für Schritt die richtigen Werte.&lt;/p&gt;`},
+   Q([hl(&quot;T&quot;,5)], &quot;Wohin kommt der Wert bei &lt;code&gt;btnBezahlen.positionX = 200;&lt;/code&gt;?&quot;,
+     [&quot;In das Objekt, auf das btnBezahlen zeigt&quot;,&quot;In die Variable btnBezahlen&quot;,&quot;In den Bauplan Button.java&quot;],0,
+     &quot;btnBezahlen enthält nur die Referenz. Der &lt;b&gt;Punktoperator&lt;/b&gt; folgt der Referenz zum Objekt und ändert dort das Attribut. Der Bauplan bleibt unverändert – sonst hätten ja alle Buttons diese Werte.&quot;),
+   {ops:sets(&quot;btnBezahlen&quot;,1,BEZ,5).slice(0,2), t:&quot;Der Punktoperator&quot;, ex:`&lt;p&gt;Lies die Zeile von links nach rechts:&lt;/p&gt;
+     &lt;ul&gt;&lt;li&gt;&lt;code&gt;btnBezahlen&lt;/code&gt; – folge der Referenz zum Objekt&lt;/li&gt;&lt;li&gt;&lt;code&gt;.positionX&lt;/code&gt; – gehe dort zum Attribut positionX&lt;/li&gt;&lt;li&gt;&lt;code&gt;= 200;&lt;/code&gt; – speichere den Wert 200&lt;/li&gt;&lt;/ul&gt;
+     ${merke(&quot;&lt;code&gt;objekt.attribut = wert;&lt;/code&gt;&quot;)}`},
+   {ops:sets(&quot;btnBezahlen&quot;,1,BEZ,5).slice(2), fast:true, t:&quot;Die übrigen Werte&quot;, ex:`&lt;p&gt;Genauso werden die übrigen Attribute gesetzt. Achte auf die Schreibweise der Werte:&lt;/p&gt;
+     &lt;ul&gt;&lt;li&gt;Zahlen ohne Anführungszeichen: &lt;code&gt;240&lt;/code&gt;&lt;/li&gt;&lt;li&gt;Text in Anführungszeichen: &lt;code&gt;&quot;Bezahlen&quot;&lt;/code&gt;&lt;/li&gt;&lt;li&gt;true/false ohne Anführungszeichen: &lt;code&gt;true&lt;/code&gt;&lt;/li&gt;&lt;/ul&gt;`},
+   {ops:[hl(&quot;T&quot;,11), {op:&quot;draw&quot;,id:1}], t:&quot;Jetzt ist er sichtbar&quot;, ex:`&lt;p&gt;Jetzt hat der Button eine Position und eine Größe und erscheint auf der Leinwand. &lt;code&gt;aktiviert = true&lt;/code&gt; zeigt ihn blau, &lt;code&gt;false&lt;/code&gt; würde ihn grau zeigen.&lt;/p&gt;`},
+ ]},
+ { title:&quot;Zweites Objekt&quot;, cont:true, btn:BTN, test:A2, steps:[
+   {ops:[hl(&quot;T&quot;,12)], t:&quot;Ein zweiter Button&quot;, ex:`&lt;p&gt;Das Programm bekommt einen zweiten Button. Er soll grau und mit „Abbrechen“ beschriftet sein.&lt;/p&gt;`},
+   Q([hl(&quot;T&quot;,12)], &quot;Wie viele Baupläne und wie viele Objekte gibt es nach &lt;code&gt;Button btnAbbrechen = new Button();&lt;/code&gt;?&quot;,
+     [&quot;2 Baupläne, 2 Objekte&quot;,&quot;1 Bauplan, 2 Objekte&quot;,&quot;1 Bauplan, 1 Objekt&quot;],1,
+     &quot;Es gibt nur &lt;b&gt;einen Bauplan&lt;/b&gt;, die Klasse Button. Aus ihm kann man beliebig viele Objekte bauen. Jedes &lt;code&gt;new&lt;/code&gt; erzeugt ein weiteres.&quot;),
+   {ops:create(&quot;btnAbbrechen&quot;,2,12,false), t:&quot;Gleicher Bauplan, neues Objekt&quot;, ex:`&lt;p&gt;Neue Variable, neues Objekt, neue Referenz. Das neue Objekt startet wieder mit Standardwerten. Es weiß nichts vom ersten Objekt.&lt;/p&gt;`},
+   {ops:sets(&quot;btnAbbrechen&quot;,2,ABB,13), fast:true, t:&quot;Eigene Werte&quot;, ex:`&lt;p&gt;Die Werte landen nur im Objekt, auf das btnAbbrechen zeigt. Das erste Objekt bleibt unverändert.&lt;/p&gt;`},
+   {ops:[hl(&quot;T&quot;,19), {op:&quot;draw&quot;,id:2}], t:&quot;Klasse und Objekt&quot;, ex:`&lt;p&gt;Zwei Objekte, zwei Buttons auf der Leinwand.&lt;/p&gt;
+     ${merke(&quot;Die &lt;b&gt;Klasse&lt;/b&gt; ist der Bauplan und existiert einmal. &lt;b&gt;Objekte&lt;/b&gt; werden nach dem Bauplan gebaut, beliebig oft. Jedes Objekt hat eigene Attributwerte.&quot;)}`},
+ ]},
+ { title:&quot;Konstruktor&quot;, btn:BTN_K, test:B1, steps:[
+   {ops:[hl(&quot;B&quot;,8,undefined,15)], t:&quot;Ein Konstruktor&quot;, ex:`&lt;p&gt;Neues Programm: Alle Buttons sollen mit sinnvollen Startwerten beginnen. Dafür hat Button.java jetzt einen &lt;b&gt;Konstruktor&lt;/b&gt;.&lt;/p&gt;
+     &lt;p&gt;Daran erkennst du ihn:&lt;/p&gt;
+     &lt;ul&gt;&lt;li&gt;Er heißt genau wie die Klasse: &lt;code&gt;Button()&lt;/code&gt;&lt;/li&gt;&lt;li&gt;Er hat keinen Rückgabetyp, auch nicht &lt;code&gt;void&lt;/code&gt;&lt;/li&gt;&lt;li&gt;Er läuft automatisch bei jedem &lt;code&gt;new&lt;/code&gt;&lt;/li&gt;&lt;/ul&gt;
+     &lt;div class=&quot;side&quot;&gt;&lt;div class=&quot;mini&quot; style=&quot;display:inline-block&quot;&gt;&lt;div class=&quot;mh&quot;&gt;Button&lt;/div&gt;&lt;div class=&quot;mb&quot;&gt;positionX: int&lt;br&gt;positionY: int&lt;br&gt;…&lt;/div&gt;&lt;div class=&quot;mb ctor&quot;&gt;Button()&lt;/div&gt;&lt;/div&gt;
+     &lt;p style=&quot;margin-top:.6rem&quot;&gt;In der Klassenkarte steht der Konstruktor im unteren Feld.&lt;/p&gt;&lt;/div&gt;`},
+   {ops:[hl(&quot;T&quot;,3,0), {op:&quot;var&quot;,n:&quot;btn1&quot;}, hl(&quot;T&quot;,3,2), {op:&quot;new&quot;,n:&quot;btn1&quot;,id:1}], t:&quot;Zuerst Standardwerte&quot;, ex:`&lt;p&gt;&lt;code&gt;new&lt;/code&gt; erzeugt das Objekt zuerst wie bisher mit Standardwerten.&lt;/p&gt;`},
+   {ops:ctor(1), t:&quot;Dann läuft der Konstruktor&quot;, ex:`&lt;p&gt;Dann springt Java in den Konstruktor und führt ihn für genau dieses neue Objekt aus. Jede Zeile setzt einen Startwert.&lt;/p&gt;
+     &lt;p&gt;Im Konstruktor steht kein Objektname vor dem Attribut. Er arbeitet immer am Objekt, das gerade erzeugt wird.&lt;/p&gt;`},
+   {ops:[hl(&quot;T&quot;,3,1), {op:&quot;link&quot;,n:&quot;btn1&quot;,id:1}], t:&quot;Erst dann die Referenz&quot;, ex:`&lt;p&gt;Erst wenn der Konstruktor fertig ist, bekommt btn1 die Referenz auf das fertige Objekt.&lt;/p&gt;
+     ${merke(&quot;&lt;code&gt;new Button()&lt;/code&gt;: Objekt mit Standardwerten anlegen → Konstruktor ausführen → Referenz zurückgeben.&quot;)}`},
+   Q([hl(&quot;T&quot;,4,2)], &quot;Welche Werte bekommt das Objekt von &lt;code&gt;btn2&lt;/code&gt;?&quot;,
+     [&quot;Die Standardwerte 0, null und false&quot;,&quot;Andere Werte als btn1&quot;,&quot;Dieselben Startwerte wie btn1&quot;],2,
+     &quot;Jedes &lt;code&gt;new&lt;/code&gt; führt &lt;b&gt;denselben Konstruktor&lt;/b&gt; aus. Also bekommt jedes neue Objekt dieselben Startwerte.&quot;),
+   {ops:create(&quot;btn2&quot;,2,4,true), speed:.25, t:&quot;btn2&quot;, ex:`&lt;p&gt;Für btn2 läuft derselbe Ablauf noch einmal: Objekt anlegen, Konstruktor ausführen, Referenz speichern.&lt;/p&gt;`},
+   {ops:create(&quot;btn3&quot;,3,5,true), speed:.25, t:&quot;btn3&quot;, ex:`&lt;p&gt;Und für btn3 ein drittes Mal.&lt;/p&gt;`},
+   Q([hl(&quot;T&quot;,6)], &quot;Wie viele Buttons sieht man nach dem Zeichnen?&quot;,
+     [&quot;Einen – die drei liegen genau übereinander&quot;,&quot;Drei nebeneinander&quot;,&quot;Keinen&quot;],0,
+     &quot;Alle drei Objekte haben dieselbe Position und Größe. Sie werden genau übereinander gezeichnet, deshalb sieht man nur einen.&quot;),
+   {ops:[hl(&quot;T&quot;,6),{op:&quot;draw&quot;,id:1},hl(&quot;T&quot;,7),{op:&quot;draw&quot;,id:2},hl(&quot;T&quot;,8),{op:&quot;draw&quot;,id:3}], fast:true, t:&quot;Drei übereinander&quot;, ex:`&lt;p&gt;Drei Objekte, aber nur ein sichtbarer Button. Die rote Zahl zeigt, wie viele genau übereinander liegen.&lt;/p&gt;`},
+   {ops:[{op:&quot;hl&quot;}], t:&quot;Ausblick&quot;, ex:`&lt;p&gt;Problem: Alle Buttons starten gleich. Wie bekommt jeder Button schon beim Erzeugen eigene Startwerte?&lt;/p&gt;&lt;p&gt;Das ist das Thema der nächsten Stunde.&lt;/p&gt;`},
+   {ops:[], t:&quot;Zusammenfassung&quot;, ex:`&lt;ul class=&quot;sum&quot;&gt;
+     &lt;li&gt;&lt;b&gt;Klasse&lt;/b&gt; – der Bauplan, z. B. Button.java. In UML: Klassenkarte.&lt;/li&gt;
+     &lt;li&gt;&lt;b&gt;Objekt&lt;/b&gt; – ein Exemplar nach dem Bauplan, mit eigenen Werten. In UML: Objektkarte, Kopf unterstrichen.&lt;/li&gt;
+     &lt;li&gt;&lt;b&gt;new&lt;/b&gt; – erzeugt ein neues Objekt.&lt;/li&gt;
+     &lt;li&gt;&lt;b&gt;Standardwerte&lt;/b&gt; – ohne Startwerte: int → 0, boolean → false, String → null.&lt;/li&gt;
+     &lt;li&gt;&lt;b&gt;Variable / Referenz&lt;/b&gt; – die Variable zeigt auf das Objekt, sie ist nicht das Objekt.&lt;/li&gt;
+     &lt;li&gt;&lt;b&gt;Punktoperator&lt;/b&gt; – &lt;code&gt;objekt.attribut = wert;&lt;/code&gt; ändert ein Attribut im Objekt.&lt;/li&gt;
+     &lt;li&gt;&lt;b&gt;Konstruktor&lt;/b&gt; – heißt wie die Klasse, hat keinen Rückgabetyp und läuft bei jedem new.&lt;/li&gt;&lt;/ul&gt;`},
+ ]},
+];
+/* ================= Zustand ================= */
+const fresh = () =&gt; ({vars:[], objs:{}, row:{}, screen:{}, hl:null});
+const clone = s =&gt; JSON.parse(JSON.stringify(s));
+function applyOp(st, op){
+  switch(op.op){
+    case &quot;hl&quot;: st.hl = op.f ? {f:op.f,l:op.l,s:op.s,to:op.to} : null; break;
+    case &quot;var&quot;: st.vars.push({n:op.n, ref:null}); break;
+    case &quot;new&quot;: st.objs[op.id] = {vals:{...DEF}, set:{}, building:true}; st.row[op.n]=op.id; break;
+    case &quot;link&quot;: st.vars.find(v=&gt;v.n===op.n).ref=op.id; st.objs[op.id].building=false; break;
+    case &quot;set&quot;: st.objs[op.id].vals[op.a]=op.v; st.objs[op.id].set[op.a]=true; break;
+    case &quot;draw&quot;: st.screen[op.id] = {...st.objs[op.id].vals}; break;
+  }
+}
+function startState(si){ return SCENES[si].cont ? stateAt(si-1, SCENES[si-1].steps.length-1) : fresh(); }
+function stateAt(si, k){ const st = startState(si); for(let i=0;i&lt;=k;i++) (SCENES[si].steps[i].ops||[]).forEach(op=&gt;applyOp(st,op)); return st; }
+
+let SI = 0, K = 0, S = stateAt(0,0), busy = false, skip = false;
+const answers = {};
+
+/* ================= Darstellung ================= */
+const $ = id =&gt; document.getElementById(id);
+const esc = s =&gt; String(s).replace(/&amp;/g,&quot;&amp;amp;&quot;).replace(/&lt;/g,&quot;&amp;lt;&quot;).replace(/&gt;/g,&quot;&amp;gt;&quot;);
+function color(t){
+  const parts = []; t = esc(t).replace(/&quot;[^&quot;]*&quot;/g, m=&gt;{ parts.push(`&lt;span class=&quot;st&quot;&gt;${m}&lt;/span&gt;`); return `\u0000${parts.length-1}\u0000`; });
+  t = t.replace(/\b(public|class|static|void|new|int|boolean|true|false|null)\b/g,&#x27;&lt;span class=&quot;kw&quot;&gt;$1&lt;/span&gt;&#x27;);
+  return t.replace(/\u0000(\d+)\u0000/g,(_,i)=&gt;parts[i]);
+}
+function lineHtml(text, l, f){
+  const h = S.hl &amp;&amp; S.hl.f===f ? S.hl : null;
+  const cur = h &amp;&amp; (h.to!==undefined ? l&gt;=h.l &amp;&amp; l&lt;=h.to : l===h.l);
+  const segMode = cur &amp;&amp; h.s!==undefined;
+  let si = 0;
+  const body = text.split(/(⟦[^⟧]*⟧)/).map(p=&gt;{
+    if(p.startsWith(&quot;⟦&quot;)){ const i=si++; return `&lt;span class=&quot;seg${segMode &amp;&amp; h.s===i?&quot; on&quot;:&quot;&quot;}&quot; data-s=&quot;${i}&quot;&gt;${color(p.slice(1,-1))}&lt;/span&gt;`; }
+    return color(p);
+  }).join(&quot;&quot;);
+  return `&lt;div class=&quot;ln${cur?&quot; cur&quot;:&quot;&quot;}${segMode?&quot; seg-mode&quot;:&quot;&quot;}&quot; data-l=&quot;${l}&quot;&gt;&lt;span class=&quot;no&quot;&gt;${l+1}&lt;/span&gt;&lt;span class=&quot;tx&quot;&gt;${body||&quot; &quot;}&lt;/span&gt;&lt;/div&gt;`;
+}
+function renderCode(){
+  const sc = SCENES[SI], test = [...sc.test, ...TAIL];
+  $(&quot;files&quot;).innerHTML =
+    `&lt;div class=&quot;file&quot; id=&quot;fB&quot;&gt;&lt;div class=&quot;fh&quot;&gt;&lt;b&gt;Button.java&lt;/b&gt;&lt;span&gt;Bauplan&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;code&quot;&gt;${sc.btn.map((t,i)=&gt;lineHtml(t,i,&quot;B&quot;)).join(&quot;&quot;)}&lt;/div&gt;&lt;/div&gt;
+     &lt;div class=&quot;file&quot; id=&quot;fT&quot;&gt;&lt;div class=&quot;fh&quot;&gt;&lt;b&gt;Test.java&lt;/b&gt;&lt;span&gt;Programm&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;code&quot;&gt;${test.map((t,i)=&gt;lineHtml(t,i,&quot;T&quot;)).join(&quot;&quot;)}&lt;/div&gt;&lt;/div&gt;`;
+  fitCode();
+}
+function fitCode(){
+  const f = $(&quot;files&quot;); let s = .95;
+  f.style.setProperty(&quot;--cs&quot;, s+&quot;rem&quot;);
+  const wide = () =&gt; [...f.querySelectorAll(&quot;.code&quot;)].some(c=&gt;c.scrollWidth &gt; c.clientWidth+1);
+  while((f.scrollHeight &gt; f.clientHeight+1 || wide()) &amp;&amp; s &gt; .6){ s -= .025; f.style.setProperty(&quot;--cs&quot;, s+&quot;rem&quot;); }
+}
+const fmt = v =&gt; v===null ? &quot;null&quot; : typeof v===&quot;string&quot; ? `&quot;${esc(v)}&quot;` : String(v);
+function renderMem(){
+  let h = `&lt;div class=&quot;cols&quot;&gt;&lt;div class=&quot;lab rl&quot;&gt;Variablen&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div class=&quot;lab rl&quot;&gt;Objekte&lt;/div&gt;`;
+  h = `&lt;div class=&quot;cols&quot;&gt;`;
+  S.vars.forEach((v,i)=&gt;{
+    const id = S.row[v.n], o = id &amp;&amp; S.objs[id];
+    h += i===0 ? `&lt;div class=&quot;lab&quot;&gt;Variablen&lt;/div&gt;` : `&lt;div class=&quot;lab&quot;&gt;&amp;nbsp;&lt;/div&gt;`;
+    h += `&lt;div class=&quot;tag${v.ref?&quot;&quot;:&quot; empty&quot;}&quot; data-n=&quot;${v.n}&quot;&gt;&lt;span class=&quot;ty&quot;&gt;Button&lt;/span&gt;${v.n}&lt;/div&gt;`;
+    h += i===0 &amp;&amp; o ? `&lt;div class=&quot;lab ol&quot;&gt;Objekte&lt;/div&gt;` : `&lt;div&gt;&lt;/div&gt;`;
+    h += o ? `&lt;div class=&quot;card${o.building?&quot; building&quot;:&quot;&quot;}&quot; data-id=&quot;${id}&quot;&gt;&lt;div class=&quot;ch&quot;&gt;: Button${o.building?&quot;&lt;small&gt;neu&lt;/small&gt;&quot;:&quot;&quot;}&lt;/div&gt;&lt;div class=&quot;fs&quot;&gt;${ATTR.map(a=&gt;`&lt;div class=&quot;f${o.set[a]?&quot;&quot;:&quot; def&quot;}&quot; data-a=&quot;${a}&quot;&gt;&lt;span&gt;${a}&lt;/span&gt;&lt;span class=&quot;v&quot;&gt;${fmt(o.vals[a])}&lt;/span&gt;&lt;/div&gt;`).join(&quot;&quot;)}&lt;/div&gt;&lt;/div&gt;` : `&lt;div&gt;&lt;/div&gt;`;
+  });
+  if(!S.vars.length) h += `&lt;div class=&quot;lab&quot;&gt;Variablen&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;`;
+  h += `&lt;/div&gt;&lt;svg class=&quot;arrows&quot; id=&quot;arrows&quot;&gt;&lt;defs&gt;&lt;marker id=&quot;ah&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;10&quot; refY=&quot;5&quot; markerWidth=&quot;12&quot; markerHeight=&quot;12&quot; markerUnits=&quot;userSpaceOnUse&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0,0 L10,5 L0,10 z&quot; fill=&quot;#1f3a93&quot;/&gt;&lt;/marker&gt;&lt;/defs&gt;&lt;/svg&gt;`;
+  $(&quot;mem&quot;).innerHTML = h;
+  fitMem();
+  drawArrows();
+}
+function fitMem(){
+  const m = $(&quot;mem&quot;); if(!m) return;
+  let s = 1; m.style.setProperty(&quot;--msz&quot;, s+&quot;rem&quot;);
+  while((m.scrollHeight &gt; m.clientHeight+1 || m.scrollWidth &gt; m.clientWidth+1) &amp;&amp; s &gt; .5){ s -= .04; m.style.setProperty(&quot;--msz&quot;, s+&quot;rem&quot;); }
+}
+function fitScreen(){
+  const box = $(&quot;scr&quot;), c = $(&quot;cv&quot;); if(!box) return;
+  const cs = getComputedStyle(box), w = box.clientWidth - parseFloat(cs.paddingLeft)*2, h = box.clientHeight - parseFloat(cs.paddingTop)*2 - 22;
+  const W = Math.max(100, Math.min(w, h*660/450));
+  c.style.width = W+&quot;px&quot;; c.style.height = (W*450/660)+&quot;px&quot;;
+}
+function drawArrows(){
+  const svg = $(&quot;arrows&quot;); if(!svg) return;
+  const base = $(&quot;mem&quot;).getBoundingClientRect();
+  svg.querySelectorAll(&quot;path.a,circle&quot;).forEach(p=&gt;p.remove());
+  S.vars.forEach(v=&gt;{
+    if(!v.ref) return;
+    const t = document.querySelector(`.tag[data-n=&quot;${v.n}&quot;]`), c = document.querySelector(`.card[data-id=&quot;${v.ref}&quot;]`);
+    if(!t||!c) return;
+    const a = t.getBoundingClientRect(), b = c.getBoundingClientRect();
+    const x1=a.left+a.width/2-base.left, y1=a.bottom-base.top-9, x2=b.left+b.width/2-base.left, y2=b.top-base.top-1;
+    const dot = document.createElementNS(&quot;http://www.w3.org/2000/svg&quot;,&quot;circle&quot;);
+    dot.setAttribute(&quot;cx&quot;,x1); dot.setAttribute(&quot;cy&quot;,y1); dot.setAttribute(&quot;r&quot;,5); svg.appendChild(dot);
+    const p = document.createElementNS(&quot;http://www.w3.org/2000/svg&quot;,&quot;path&quot;);
+    p.setAttribute(&quot;d&quot;, Math.abs(x2-x1)&lt;1 ? `M${x1},${y1} L${x2},${y2}` : `M${x1},${y1} L${x1},${(y1+y2)/2} L${x2},${(y1+y2)/2} L${x2},${y2}`);
+    p.setAttribute(&quot;class&quot;,&quot;a&quot;); p.setAttribute(&quot;marker-end&quot;,&quot;url(#ah)&quot;); p.dataset.n = v.n;
+    svg.appendChild(p);
+  });
+}
+/* Leinwand */
+function axes(g){
+  g.setTransform(1,0,0,1,0,0); g.fillStyle=&quot;#fff&quot;; g.fillRect(0,0,660,450); g.translate(44,30);
+  g.strokeStyle=&quot;#666&quot;; g.fillStyle=&quot;#666&quot;; g.lineWidth=1; g.font=&quot;13px system-ui,sans-serif&quot;;
+  g.beginPath(); g.moveTo(0,410); g.lineTo(0,0); g.lineTo(610,0); g.stroke();
+  for(let x=100;x&lt;=600;x+=100){ g.beginPath(); g.moveTo(x,-4); g.lineTo(x,4); g.stroke(); g.fillText(x,x-11,-9); }
+  for(let y=100;y&lt;=400;y+=100){ g.beginPath(); g.moveTo(-4,y); g.lineTo(4,y); g.stroke(); g.fillText(y,-36,y+4); }
+}
+function rr(g,x,y,w,h,r){ r=Math.max(0,Math.min(r,w/2,h/2)); g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
+function renderScreen(){
+  const g = $(&quot;cv&quot;).getContext(&quot;2d&quot;); axes(g);
+  const groups = {};
+  Object.entries(S.screen).forEach(([id,b])=&gt;{ const k=JSON.stringify(b); (groups[k]=groups[k]||{b,ids:[]}).ids.push(id); });
+  Object.values(groups).forEach(({b,ids})=&gt;{
+    const {positionX:x,positionY:y,breite:w,hoehe:h} = b;
+    if(w&lt;=0||h&lt;=0){
+      g.save(); g.strokeStyle=&quot;#dc2626&quot;; g.fillStyle=&quot;#dc2626&quot;; g.lineWidth=2.5;
+      g.beginPath(); g.arc(x,y,9,0,7); g.stroke(); g.beginPath(); g.moveTo(x-14,y); g.lineTo(x+14,y); g.moveTo(x,y-14); g.lineTo(x,y+14); g.stroke();
+      g.font=&quot;600 22px system-ui,sans-serif&quot;; g.textBaseline=&quot;top&quot;; g.fillText(`0 × 0 Pixel bei (${x}|${y})`, x+16, y+12); g.restore(); return;
+    }
+    const on = b.aktiviert;
+    rr(g,x,y,w,h,7); g.fillStyle = on ? &quot;#1f5fbf&quot; : &quot;#d6dae1&quot;; g.fill(); g.strokeStyle = on ? &quot;#174a96&quot; : &quot;#b4bac5&quot;; g.lineWidth=1.5; g.stroke();
+    if(b.beschriftung){ g.fillStyle = on ? &quot;#fff&quot; : &quot;#8a919e&quot;; g.font=`600 ${Math.min(h*.4,26)}px system-ui,sans-serif`; g.textAlign=&quot;center&quot;; g.textBaseline=&quot;middle&quot;; g.fillText(b.beschriftung,x+w/2,y+h/2+1); g.textAlign=&quot;left&quot;; }
+    if(ids.length&gt;1){
+      g.save(); g.fillStyle=&quot;#dc2626&quot;; g.beginPath(); g.arc(x+w,y,17,0,7); g.fill();
+      g.fillStyle=&quot;#fff&quot;; g.font=&quot;700 17px system-ui,sans-serif&quot;; g.textAlign=&quot;center&quot;; g.textBaseline=&quot;middle&quot;; g.fillText(ids.length+&quot;×&quot;,x+w,y+1); g.restore();
+    }
+  });
+}
+function renderAll(){ renderCode(); renderMem(); renderScreen(); renderChrome(); fitScreen(); }
+
+/* ================= Animationen ================= */
+const sleep = ms =&gt; new Promise(r=&gt;setTimeout(r, skip?0:ms));
+let speed = 1;
+const D = ms =&gt; skip ? 0 : ms*speed;
+const center = el =&gt; { const r=el.getBoundingClientRect(); return {x:r.left+r.width/2, y:r.top+r.height/2, r}; };
+async function bubble(text, pts){
+  if(skip || pts.some(p=&gt;!p)) return;
+  const b = document.createElement(&quot;div&quot;); b.className=&quot;bubble&quot;; b.textContent=text; document.body.appendChild(b);
+  const w=b.offsetWidth, h=b.offsetHeight;
+  b.style.left=(pts[0].x-w/2)+&quot;px&quot;; b.style.top=(pts[0].y-h/2)+&quot;px&quot;;
+  const kf = pts.map((p,i)=&gt;({transform:`translate(${p.x-pts[0].x}px,${p.y-pts[0].y}px)`, offset:i/(pts.length-1)}));
+  await b.animate(kf,{duration:D(900),easing:&quot;ease-in-out&quot;}).finished.catch(()=&gt;{});
+  b.remove();
+}
+async function animOp(op){
+  if(op.op===&quot;hl&quot;){ applyOp(S,op); renderCode(); await sleep(op.f? D(350):0); return; }
+  if(op.op===&quot;var&quot;){
+    applyOp(S,op); renderMem();
+    const t = document.querySelector(`.tag[data-n=&quot;${op.n}&quot;]`);
+    if(t &amp;&amp; !skip) await t.animate([{opacity:0,transform:&quot;scale(.6)&quot;},{opacity:1,transform:&quot;scale(1)&quot;}],{duration:D(450),easing:&quot;ease-out&quot;}).finished.catch(()=&gt;{});
+    await sleep(D(200)); return;
+  }
+  if(op.op===&quot;new&quot;){
+    const src = $(&quot;fB&quot;).getBoundingClientRect();
+    applyOp(S,op); renderMem();
+    const card = document.querySelector(`.card[data-id=&quot;${op.id}&quot;]`);
+    if(card &amp;&amp; !skip){
+      const dst = card.getBoundingClientRect();
+      card.style.opacity = 0;
+      const fb = $(&quot;fB&quot;);
+      fb.animate([{boxShadow:&quot;0 0 0 0 rgba(31,58,147,0)&quot;},{boxShadow:&quot;0 0 0 .3rem rgba(31,58,147,.35)&quot;},{boxShadow:&quot;0 0 0 0 rgba(31,58,147,0)&quot;}],{duration:D(600)});
+      const sx = src.left+src.width/2-dst.width/2, sy = src.top+src.height/2-dst.height/2;
+      const s = document.createElement(&quot;div&quot;); s.className=&quot;stamp&quot;; s.textContent=&quot;new Button()&quot;;
+      Object.assign(s.style,{left:sx+&quot;px&quot;,top:sy+&quot;px&quot;,width:dst.width+&quot;px&quot;,height:dst.height+&quot;px&quot;,fontSize:&quot;1.1rem&quot;,transformOrigin:&quot;50% 50%&quot;});
+      document.body.appendChild(s);
+      await s.animate([{transform:&quot;translate(0,0) scale(.45)&quot;,opacity:0},{transform:&quot;translate(0,0) scale(.55)&quot;,opacity:1,offset:.2},{transform:`translate(${dst.left-sx}px,${dst.top-sy}px) scale(1)`,opacity:1}],{duration:D(1000),easing:&quot;cubic-bezier(.45,0,.2,1)&quot;,fill:&quot;forwards&quot;}).finished.catch(()=&gt;{});
+      s.remove();
+      card.style.opacity = 1;
+      const fs = card.querySelectorAll(&quot;.f&quot;);
+      fs.forEach(f=&gt;f.style.opacity=0);
+      for(const f of fs){ f.style.opacity=1; f.classList.add(&quot;flash&quot;); await sleep(D(140)); }
+    }
+    await sleep(D(250)); return;
+  }
+  if(op.op===&quot;link&quot;){
+    applyOp(S,op); renderMem();
+    const p = document.querySelector(`#arrows path[data-n=&quot;${op.n}&quot;]`);
+    if(p &amp;&amp; !skip){ const L=p.getTotalLength(); p.style.strokeDasharray=L; p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:D(700),easing:&quot;ease-out&quot;}).finished.then(()=&gt;p.style.strokeDasharray=&quot;&quot;).catch(()=&gt;{}); await sleep(D(750)); }
+    return;
+  }
+  if(op.op===&quot;set&quot;){
+    const line = document.querySelector(S.hl ? `#f${S.hl.f} .ln[data-l=&quot;${S.hl.l}&quot;] .tx` : &quot;x&quot;);
+    const tag = op.via &amp;&amp; document.querySelector(`.tag[data-n=&quot;${op.via}&quot;]`);
+    const fld = document.querySelector(`.card[data-id=&quot;${op.id}&quot;] .f[data-a=&quot;${op.a}&quot;]`);
+    const card = document.querySelector(`.card[data-id=&quot;${op.id}&quot;]`), val = fld &amp;&amp; fld.querySelector(&quot;.v&quot;);
+    const from = line &amp;&amp; center(line); if(from) from.x = from.r.right - 30;
+    let pts;
+    if(tag &amp;&amp; card){
+      const tr = tag.getBoundingClientRect(), cr = card.getBoundingClientRect();
+      pts = [from, {x:tr.left+tr.width/2, y:tr.bottom-9}, {x:cr.left+cr.width/2, y:cr.top}, val &amp;&amp; center(val)];
+    } else pts = [from, val &amp;&amp; center(val)];
+    pts = pts.filter(Boolean);
+    await bubble(lit(op.v), pts);
+    applyOp(S,op); renderMem();
+    const f2 = document.querySelector(`.card[data-id=&quot;${op.id}&quot;] .f[data-a=&quot;${op.a}&quot;]`); if(f2 &amp;&amp; !skip) f2.classList.add(&quot;flash&quot;);
+    await sleep(D(250)); return;
+  }
+  if(op.op===&quot;draw&quot;){
+    const card = document.querySelector(`.card[data-id=&quot;${op.id}&quot;]`);
+    if(card &amp;&amp; !skip){
+      const a = card.getBoundingClientRect(), c = $(&quot;cv&quot;).getBoundingClientRect();
+      const s = document.createElement(&quot;div&quot;); s.className=&quot;stamp&quot;; Object.assign(s.style,{left:a.left+&quot;px&quot;,top:a.top+&quot;px&quot;,width:a.width+&quot;px&quot;,height:a.height+&quot;px&quot;});
+      document.body.appendChild(s);
+      await s.animate([{transform:&quot;translate(0,0) scale(1)&quot;,opacity:.9},{transform:`translate(${c.left+c.width/2-a.left-a.width/2}px,${c.top+c.height/2-a.top-a.height/2}px) scale(.3)`,opacity:0}],{duration:D(650),easing:&quot;ease-in&quot;}).finished.catch(()=&gt;{});
+      s.remove();
+    }
+    applyOp(S,op); renderScreen(); await sleep(D(250)); return;
+  }
+}
+
+
+function renderChrome(){
+  $(&quot;scenes&quot;).innerHTML = SCENES.map((s,i)=&gt;`&lt;button data-sc=&quot;${i}&quot; class=&quot;${i===SI?&quot;on&quot;:&quot;&quot;}&quot;&gt;${i+1} ${s.title}&lt;/button&gt;`).join(&quot;&quot;);
+  const steps = SCENES[SI].steps, st = steps[K];
+  $(&quot;cnt&quot;).textContent = `Schritt ${K+1} von ${steps.length}`;
+  $(&quot;prog&quot;).style.width = ((K+1)/steps.length*100)+&quot;%&quot;;
+  let h = &quot;&quot;;
+  if(st.q){
+    const key = SI+&quot;-&quot;+K, a = answers[key];
+    h = `&lt;h2&gt;Frage&lt;/h2&gt;&lt;div class=&quot;qt&quot;&gt;${st.q.text}&lt;/div&gt;&lt;div class=&quot;opts&quot;&gt;`+st.q.opts.map((o,i)=&gt;{
+      let c = &quot;&quot;; if(a!==undefined){ if(i===st.q.ok) c=&quot; right&quot;; else if(i===a) c=&quot; wrong&quot;; else c=&quot; dim&quot;; }
+      return `&lt;button class=&quot;opt${c}&quot; data-opt=&quot;${i}&quot; ${a!==undefined?&quot;disabled&quot;:&quot;&quot;}&gt;&lt;b&gt;${&quot;ABC&quot;[i]}&lt;/b&gt;&lt;span&gt;${o}&lt;/span&gt;&lt;/button&gt;`;
+    }).join(&quot;&quot;)+`&lt;/div&gt;`;
+    if(a!==undefined) h += `&lt;div class=&quot;why ${a===st.q.ok?&quot;ok&quot;:&quot;no&quot;}&quot;&gt;&lt;b&gt;${a===st.q.ok?&quot;Richtig!&quot;:a&lt;0?&quot;Lösung:&quot;:&quot;Nicht ganz.&quot;}&lt;/b&gt; ${st.q.why}&lt;/div&gt;`;
+    else h += `&lt;button class=&quot;linkbtn&quot; id=&quot;showSol&quot;&gt;Lösung anzeigen&lt;/button&gt;`;
+  } else {
+    const tmp = document.createElement(&quot;div&quot;); tmp.innerHTML = st.ex||&quot;&quot;;
+    const side = [...tmp.children].filter(c=&gt;c.matches(&quot;.merke,.side&quot;));
+    side.forEach(c=&gt;c.remove());
+    h = `&lt;h2&gt;${st.t||&quot;&quot;}&lt;/h2&gt;` + (side.length
+      ? `&lt;div class=&quot;two&quot;&gt;&lt;div class=&quot;l&quot;&gt;${tmp.innerHTML}&lt;/div&gt;&lt;div class=&quot;r&quot;&gt;${side.map(c=&gt;c.outerHTML).join(&quot;&quot;)}&lt;/div&gt;&lt;/div&gt;`
+      : `&lt;div class=&quot;one&quot;&gt;${tmp.innerHTML}&lt;/div&gt;`);
+  }
+  $(&quot;ex&quot;).innerHTML = h;
+  $(&quot;ex&quot;).scrollTop = 0;
+  const locked = st.q &amp;&amp; answers[SI+&quot;-&quot;+K]===undefined;
+  const last = SI===SCENES.length-1 &amp;&amp; K===steps.length-1;
+  $(&quot;next&quot;).disabled = locked || last; $(&quot;next2&quot;).disabled = locked || last;
+  $(&quot;next2&quot;).textContent = K===steps.length-1 &amp;&amp; SI&lt;SCENES.length-1 ? `Weiter zu Szene ${SI+2} ▶` : &quot;Weiter ▶&quot;;
+  $(&quot;prev&quot;).disabled = SI===0 &amp;&amp; K===0; $(&quot;prev2&quot;).disabled = SI===0 &amp;&amp; K===0;
+}
+/* ================= Steuerung ================= */
+let wantBack = false;
+async function next(){
+  if(busy){ skip = true; return; }
+  const sc = SCENES[SI], cur = sc.steps[K];
+  if(cur.q &amp;&amp; answers[SI+&quot;-&quot;+K]===undefined) return;
+  if(K &gt;= sc.steps.length-1){ if(SI &lt; SCENES.length-1) goScene(SI+1); return; }
+  busy = true; skip = false;
+  K++; const st = sc.steps[K]; speed = st.speed || (st.fast ? .5 : 1);
+  renderChrome();
+  for(const op of (st.ops||[])) await animOp(op);
+  S = stateAt(SI,K); renderAll();
+  busy = false; skip = false;
+  if(wantBack){ wantBack = false; back(); }
+}
+function back(){
+  if(busy){ wantBack = true; skip = true; return; }
+  if(K&gt;0){ K--; S = stateAt(SI,K); renderAll(); }
+  else if(SI&gt;0){ SI--; K = SCENES[SI].steps.length-1; S = stateAt(SI,K); renderAll(); }
+}
+function goScene(i){ if(busy) return; SI=i; K=0; S=stateAt(SI,0); renderAll(); }
+document.addEventListener(&quot;keydown&quot;,e=&gt;{
+  if(e.target.closest &amp;&amp; e.target.closest(&quot;button&quot;) &amp;&amp; (e.key===&quot; &quot;||e.key===&quot;Enter&quot;)) return;
+  if([&quot;ArrowRight&quot;,&quot;PageDown&quot;,&quot; &quot;].includes(e.key)){ e.preventDefault(); next(); }
+  else if([&quot;ArrowLeft&quot;,&quot;PageUp&quot;].includes(e.key)){ e.preventDefault(); back(); }
+});
+$(&quot;next&quot;).onclick = next; $(&quot;prev&quot;).onclick = back; $(&quot;next2&quot;).onclick = next; $(&quot;prev2&quot;).onclick = back;
+$(&quot;scenes&quot;).addEventListener(&quot;click&quot;,e=&gt;{ const b=e.target.closest(&quot;[data-sc]&quot;); if(b) goScene(+b.dataset.sc); });
+$(&quot;ex&quot;).addEventListener(&quot;click&quot;,e=&gt;{
+  const st = SCENES[SI].steps[K]; if(!st.q) return;
+  const o = e.target.closest(&quot;[data-opt]&quot;);
+  if(o){ answers[SI+&quot;-&quot;+K] = +o.dataset.opt; renderChrome(); return; }
+  if(e.target.id===&quot;showSol&quot;){ answers[SI+&quot;-&quot;+K] = -1; renderChrome(); }
+});
+window.addEventListener(&quot;resize&quot;,()=&gt;{ fitCode(); fitMem(); fitScreen(); drawArrows(); });
+renderAll();
+
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+<script>
+"use strict";
+const KEY = "uml-java-teil";
+function zeige(n){
+  document.getElementById("t1").classList.toggle("hidden", n!==1);
+  document.getElementById("t2").classList.toggle("hidden", n!==2);
+  try{ localStorage.setItem(KEY, n); }catch(e){}
+  const f = document.getElementById("t"+n); setTimeout(()=>{ try{ f.contentWindow.focus(); f.contentWindow.dispatchEvent(new Event("resize")); }catch(e){} }, 50);
+}
+window.addEventListener("message", e=>{ if(e.data && (e.data.teil===1 || e.data.teil===2)) zeige(e.data.teil); });
+let start = 1; try{ start = +localStorage.getItem(KEY) || 1; }catch(e){}
+zeige(start);
+</script>
+</body>
+</html>
